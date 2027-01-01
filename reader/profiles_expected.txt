@@ -1,0 +1,8 @@
+PASS eight curves, c5 [4, 8, 2, 2, 1, 1, 1, 1] possible pairs [('L', 'R'), ('Ls', 'Rm'), ('Lm', 'Rl')]
+PASS rank-one reductions at 2289 all 21 image tests decided
+D 2289 Kummer classes [109, -327, -3] orders [8, 8] predicted primary group on Rm (2, 2)
+PASS rank-one reductions at 14889 all 21 image tests decided
+D 14889 Kummer classes [709, 1, 709] orders [4, 8] predicted primary group on Rm (4, 4)
+PASS both signs and both lifts on 491 records and the two D=200001 systems
+PASS -Q_1 + h(T) = Q_409 and inverse translation. Wrong sign rejected.
+PASS: rational translation changes the split index from 1 to 409

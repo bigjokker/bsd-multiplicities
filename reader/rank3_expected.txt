@@ -1,0 +1,13 @@
+D 67682001 p 163 q [61, 2269] classes [(-67682001, -67682001), (-15, -112803335), (183, 163), (149145, 2445), (-305, -5)]
+  nonzero dependency masks [22] [15] orders (16, 16) matches (False, False)
+D 79955121 p 643 q [181, 229] classes [(-79955121, -79955121), (-15, -133258535), (-1, -1929), (-543, -3), (-1929, -1929)]
+  nonzero dependency masks [] [20] orders (32, 16) matches (True, False)
+D 52152249 p 43 q [109, 3709] classes [(-52152249, -52152249), (-15, -86920415), (-70305, -545), (4687, 43), (-129, -129)]
+  nonzero dependency masks [14] [] orders (16, 32) matches (False, True)
+D 185972961 p 643 q [229, 421] classes [(-185972961, -185972961), (-15, -309954935), (2105, 4060545), (15, 6315), (-3215, -1353515)]
+  nonzero dependency masks [] [] orders (32, 32) matches (True, True)
+D 70861809 p 127 q [61, 3049] classes [(-70861809, -70861809), (-15, -118103015), (-38735, -635), (-183, -9147), (3049, 3049)]
+  nonzero dependency masks [] [] orders (32, 32) matches (True, True)
+D 200001 p 163 q [409] classes [(-200001, -200001), (-15, -333335), (-15, -815), (-815, -815), (15, 15)]
+  nonzero dependency masks [6] [12, 19, 31] orders (16, 8) matches (True, False)
+PASS: six rank-three certificates, all four outcomes on one labelled graph, two mutations rejected

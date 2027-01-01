@@ -1,0 +1,6 @@
+{"sage": "10.9", "pari": "(2, 17, 3)"}
+{"t": -22, "twist_of_98a": -154, "size": 6, "conductor": 54208, "sel2": [3, 3, 3, 3, 3, 3], "vertical": [1, 1, 1], "horizontal": ["1/3", "1/3", "1/3", "1/3"]}
+{"t": 170, "twist_of_98a": 1190, "size": 6, "conductor": 3236800, "sel2": [3, 3, 3, 3, 3, 3], "vertical": [1, 1, 1], "horizontal": ["1", "1", "1", "1"], "classgroup": [2, 2]}
+{"t": 182, "twist_of_98a": 26, "size": 6, "conductor": 529984, "sel2": [3, 3, 3, 3, 3, 3], "vertical": [1, 1, 1], "horizontal": ["1", "1", "1", "1"], "classgroup": [2, 2]}
+{"t": 32522, "twist_of_98a": 4646, "size": 6, "conductor": 16922887744, "sel2": [3, 3, 3, 3, 3, 3], "vertical": [1, 1, 1], "horizontal": ["1", "1", "1", "1"], "classgroup": [6, 2, 2], "rational_index_one_both": true}
+{"odd": 208, "rank": 1, "index": 3}

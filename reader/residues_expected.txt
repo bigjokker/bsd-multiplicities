@@ -1,0 +1,3 @@
+PASS: fixed congruences, dyadic classes, four graph controls
+Quartic witnesses by number of vertices [(1, 1), (2, 119), (3, 149), (4, 36), (5, 3)]
+PASS: 308 quartic twists, 15 path twists, 3 in common, 320 distinct

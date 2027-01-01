@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the author, title and version. This is an unrefereed research draft."
+title: "Which multiplicities occur for BSD data over the rationals?"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2027-01-01
+repository-code: "https://github.com/bigjokker/bsd-multiplicities"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Can exactly five rational isomorphism classes of elliptic curves share the same Birch–Swinnerton-Dyer data? This draft argues that any such five have a sixth companion. It gives the possible positive multiplicities as 1, 2, 3, 4 and 6, with a sharp upper bound of two in odd rank. A single family of quadratic twists realizes all five sizes in rank two. For the full real period alone, multiplicity five also occurs. AI systems working under the names Sol, Fable522 and Astra contributed substantially to the mathematical ideas, examples, proofs, writing and software. There is no independent human referee report."
+keywords:
+  - "elliptic curves"
+  - "Birch–Swinnerton-Dyer invariants"
+  - "isogenies"
+  - "descent"
+  - "Selmer groups"
+preferred-citation:
+  type: unpublished
+  title: "Which multiplicities occur for BSD data over the rationals?"
+  authors:
+    - name: "bigjokker"
+  year: 2027
+  version: "1.0.0"

@@ -1,0 +1,4 @@
+PASS: point and reductions at D=2289, graph controls
+92 twists, 461 systems, 73 everywhere locally soluble, 5389 good-prime count comparisons
+Quartic records by number of locally soluble systems [(1, 308), (2, 166), (4, 17)]
+PASS: 491 distinct twists with rational lifts, including all 308 quartic records

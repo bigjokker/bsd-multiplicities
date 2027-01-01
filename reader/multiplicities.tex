@@ -1,0 +1,996 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.00in,top=1.03in,bottom=.98in,headheight=18pt,headsep=18pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,graphicx}
+\definecolor{ink}{RGB}{26,48,73}
+\definecolor{jade}{RGB}{0,101,92}
+\definecolor{rulegray}{RGB}{156,181,184}
+\usepackage[colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade]{hyperref}
+\hypersetup{pdftitle={Which multiplicities occur for BSD data over the rationals?},pdfsubject={Exact fibre sizes, odd rank and quadratic twists}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\om}{\Omega}
+\newcommand{\dual}{\widehat h}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries\color{jade}#1}\quad}
+\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{s\thepage}\noindent{\small\sffamily\color{jade}#1}\par\vspace{2pt}\noindent{\Large\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}Elliptic curves over the rationals\hfill Exact multiplicities of BSD data}\vskip5pt\color{rulegray}\hrule height .55pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}Research draft \enspace$\cdot$\enspace 31 December 2026\hfill\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Main results}{main}
+{\LARGE\bfseries\color{ink}Which multiplicities occur for BSD data\\[3pt]over the rationals?\par}
+\medskip
+\textbf{Abstract.} We show that the possible positive multiplicities of Birch--Swinnerton-Dyer data over $\Q$ are $1,2,3,4,6$. In odd rank the sharp upper bound is two. In rank two all five counts occur in a single quadratic twist family. For the full real period alone every count from one to six occurs infinitely often. A graph on primes computes six isogeny Selmer groups and detects failures of the Hasse principle. Four twists with the same labelled graph attain the rank bound of three and realize all four patterns of BSD equality for the two period-compatible pairs linked by cyclic 16-isogenies.
+
+\lead{The question.} Following Shiga~[1], put
+\[
+ \mathcal B(E)=
+ \big(L(E,s),E(\Q),\Reg(E),\om_E,(c_\ell(E))_\ell,\Sha(E/\Q)\big).
+\]
+The groups are compared up to abstract isomorphism. The regulator uses the canonical height, the Tamagawa numbers retain their prime labels, and $\om_E$ integrates the absolute value of a minimal differential over \emph{all} of $E(\R)$. We count $\Q$-isomorphism classes. The multiplicity of $E$ is the size of the entire fibre of $\mathcal B(E)$.
+
+Shiga~[2, Theorem 3.11 and Example 3.12] proved that a full real period occurs at most six times and exhibited a full BSD sextuple, the rank-zero class $7056.\mathrm{bd}$. In particular, the maximum six was already known. This raises a different question. Can a tuple occur \emph{exactly five} times? Taking five members of a sextuple does not answer it.
+
+\lead{Theorem A.} The possible positive multiplicities are
+\[
+ \boxed{1,\quad 2,\quad 3,\quad 4,\quad 6}.
+\]
+Every fibre of size four is a rectangle in two distinct prime directions. A fibre of size six is an entire $2$-by-$3$ isogeny class. Any five curves sharing the full tuple therefore have a sixth companion. If the common rank is odd, the multiplicity is at most two, with equality already in rank one.
+
+\lead{Theorem B.} A single family of six simultaneous quadratic twists realizes every size in Theorem A at rank two, with the same six distinct $j$-invariants. In the notation of Section 7, the four partitions by equal BSD data have sizes
+\[
+ 1+1+1+1+1+1,\qquad 3+3,\qquad 6,\qquad 4+2.
+\]
+
+\lead{Theorem C.} For each $n=1,\ldots,6$ there are infinitely many real periods of exact multiplicity $n$. Multiplicity five occurs precisely in the $T_8$ configuration of Section 4 with even first leg, at the period of its central curve.
+
+\lead{Theorems D--H and their corollaries.} Fix $k\ge2$. Among twists $D=3N$ with $k$ primes dividing $N$, infinitely many eight-vertex classes have eight distinct tuples and infinitely many have two pairs and four singletons. Both families have $2^\infty$-Selmer corank one and rank at most one. Including $k=1$, we certify 320 rank-one examples of the second partition.
+
+Sections 1--5 give the restrictions, Sections 6--11 the examples and Theorem C, and Sections 12--25 the degree-16 results. We assume neither BSD nor finiteness of $\Sha$.
+
+\topic{1 \quad STRUCTURE}{Why equality separates by prime}
+By Faltings' isogeny theorem [3], equality of $L$-functions puts a fibre in a single rational isogeny class. The classification of Chiloyan and Lozano-Robledo [4, Tables 1--5 and Section 6] describes its graph. Vertices are rational isomorphism classes and edges are prime-degree rational isogenies. Write $L_n$ for a path of $n$ vertices and $T_n$ for a tree of 2-isogenies with $n$ vertices. The mixed-prime graphs are
+\[
+ R_4=L_2(p)\times L_2(q),\quad
+ R_6=L_2(2)\times L_3(3),\quad
+ S=T_4\times L_2(3).
+\]
+Here $p\ne q$, the parenthesis gives the edge prime, and $T_4$ is a three-leaf star. The one-prime graphs are paths of at most four vertices and $T_4,T_6,T_8$, with isolated vertices allowed. We use the actual products of graphs, not merely their vertex counts.
+
+\lead{Product lemma.} On any product $X_p\times Y_q$ as above, equality of BSD data is the product of two equivalence relations, one on each factor. In particular, equality at opposite corners forces equality at all four corners. This holds even when the sides consist of several edges.
+
+\lead{Proof.} Along an edge $h:E\to F$ of degree $p$, write $r$ for the common rank and $m_h$ for the index of the image on the free Mordell--Weil groups. The dual $\dual$ gives
+\[
+ m_h m_{\dual}=p^r,\qquad
+ \frac{\Reg(F)}{\Reg(E)}=\frac{p^r}{m_h^2},\qquad
+ \frac{\om_F}{\om_E}
+  = u_h\frac{\#\operatorname{coker}h_{\R}}{\#\ker h_{\R}}.
+\]
+The second identity is height functoriality [5]. In the last identity [6, \S7], $u_h$ is the absolute multiplier on minimal differentials. It is $1$ or $p$ by integrality and duality. Kernel and cokernel on real points are finite and killed by $p$. Thus both ratios are powers of $p$.
+
+At any finite prime $\ell$, the induced maps on rational component groups compose in both orders to $[p]$, by functoriality of N\'eron models. Hence $c_\ell(F)/c_\ell(E)$ is a power of $p$ too. The same compositions induce isomorphisms away from $p$ on Mordell--Weil torsion and on $\Sha$. Indeed every class in $\Sha$ splits over a finite extension and is killed by its degree by restriction and corestriction. Thus $\Sha$ is the direct sum of its primary groups. Multiplication by $p$ is invertible on each $q$-primary group for $q\ne p$, including any divisible part.
+
+Normalize each scalar by its value at one base vertex. The $p$-valuation of each resulting rational ratio depends only on the $X_p$ coordinate, because $q$-edges leave it fixed. Likewise the $p$-primary group types depend only on $X_p$. Interchange $p,q$ for the other coordinate. All remaining data are constant. Equality is therefore coordinatewise, proving the lemma.\hfill$\square$
+
+This also applies to the period alone. A useful computational consequence is that the six vertices of $R_6$ can be certified equal using one vertical edge and one horizontal chain of two edges.
+
+\lead{Example.} In $R_6$, suppose the top left and bottom right vertices agree. Comparing along the top row can change a regulator only by a power of 3. Moving down in the last column can change it only by a power of 2. Their product is 1, so each change is trivial. The same argument applies separately at every Tamagawa prime. For $\Sha$, the top row already shares its 2-primary group and the last column shares its 3-primary group. Equality at the two corners supplies the missing comparisons.
+
+\topic{2 \quad THE SMALL GRAPHS}{Where a quadruple could occur}
+We first bound the size of a set having both a common period and a common rational 2-rank $\dim_{\F_2} E(\Q)[2]$. Both are necessary for equality of the full tuple.
+
+\lead{The 2-isogeny rule.} A vertex with full rational 2-torsion has three neighbors. Complete the square and order the three roots. For the quotient by the point at the smallest, middle or largest root, respectively, the target-to-source period ratios are
+\[
+                 u_s,\qquad u_m/2,\qquad u_l/2.                 \tag{1}
+\]
+The real cokernels have orders $2,1,1$ and every real kernel has order two [2, Theorem 3.6]. Suppose two outgoing maps $h_i:E\to F_i$ have multiplier 2. Both duals into $E$ then have unit multipliers at 2. By Stevens' lemma [2, Lemma 3.8] there is an isomorphism $j:F_1\to F_2$ over $\Q_2$ with $\widehat h_2 j=\widehat h_1$. Taking duals gives $\widehat j h_2=h_1$, contradicting the distinct kernels. Thus at most one multiplier is 2. Equality of all three leaf periods would require $u_m=u_l=2$ in (1).
+
+\lead{Stars and double stars.} A leaf has rational 2-rank one and a trivalent vertex has 2-rank two. Thus a $T_4$ fibre has size at most two. For $T_6$, two trivalent vertices are joined and each has two leaves. The connecting root cannot be the middle root at either end. Indeed, after translating a root to zero in $y^2=x(x^2+Ax+B)$, the quotient is
+\[
+                 y^2=x\big(x^2-2Ax+A^2-4B\big).
+\]
+For a middle root $B<0$, so the quotient lacks full real 2-torsion. By (1) and $u_hu_{\dual}=2$, the central edge uses the largest root at one end $L$ and the smallest at the other $R$.
+
+If both leaves at $L$ have equal periods, (1) forces $u_s=1,u_m=2$ and the common period is $\om_L$. The connecting multiplier is then 1. Hence $\om_R=\om_L/2$ and each leaf at $R$ has period at most $\om_R$. Thus the four leaves cannot agree. Even for periods alone, five agreeing vertices in $T_6$ are impossible. Omitting a centre would leave all four leaves, and omitting a leaf would leave a complete star.
+
+\lead{The four-vertex path.} For $L_4(27)$ the endpoints have $j=-12288000$ [4, Section 6]. Put $E_d:y^2=x^3+16d^3$. Its kernels at $x=0,-4d$ give normalized quotients
+\[
+           E_{-3d}:y^2=x^3-432d^3,\qquad G_d:y^2=x^3-480d^2x+4048d^3.
+\]
+These follow by substitution in (5). Since $j(G_1)=-12288000\ne0,1728$, every endpoint is some quadratic twist $G_d$ with $d$ squarefree. Thus the class contains $E_d$ and $E_{-3d}$. If $3\mid d$, put $d'=-d/3$. Then $E_{-3d}=E_{9d'}\simeq E_{d'}$ by scaling by 3, and $E_{-3d'}=E_d$. We may therefore take $3\nmid d$.
+
+The 3-adic discriminant valuations of $E_d,E_{-3d},G_d$ are $3,9,5$, so all three equations are minimal at 3. Both multipliers are 1. Exactly one kernel is real, since the squared ordinates are $16d^3,-48d^3$. That target has one third of the source period. This excludes a common period on all four vertices.
+
+\topic{3 \quad A LOCAL LEMMA}{The distinguished root at 2}
+The only remaining one-prime graph that could contain four equal tuples is $T_8$. Its three trivalent vertices form a path. We need to know which arrow has differential multiplier 2 at each of them. Here is a local criterion.
+
+\lead{Lemma.} Suppose that after translating the isolated root to zero and rescaling over $\Q_2$, a curve with full rational 2-torsion has equation
+\[
+ E:\quad y^2=x(x-eA)(x-eB),\qquad e\in\{1,2\},
+ \quad A,B\in\Z_2^\times,\quad A\equiv B\pmod {16}.
+\]
+Then the 2-isogeny with kernel generated by $(0,0)$ has differential multiplier of 2-adic valuation one on minimal models. The other two multipliers are units.
+
+\lead{Proof.} The displayed quotient has equation
+\[
+ y^2=x\big(x^2+2e(A+B)x+e^2(A-B)^2\big).
+\]
+The quotient map between the displayed equations preserves $dx/(2y)$. Scaling the target by $x=4X$, $y=8Y$ is integral and gives
+\[
+ Y^2=X\big(X^2+e(A+B)X/2+e^2(A-B)^2/16\big).                 \tag{2}
+\]
+Let $\alpha,\beta$ be the valuations of the largest minimizing scales for the original source and quotient, before (2). At scale $u$ the displayed differential equals $u^{-1}$ times a minimal one. The normalized map thus has multiplier of valuation $\beta-\alpha$ on minimal models. Since $\beta\ge1$ and $0\le\beta-\alpha\le1$, it remains to consider a nonminimal source.
+
+Here $c_4=16e^2(A^2-AB+B^2)$. An integral model has $v_2(c_4)=0$ or $v_2(c_4)\ge4$ by $c_4=b_2^2-24b_4$, since even $a_1$ forces $4\mid b_2$ and $2\mid b_4$. For $e=2$ the displayed valuation is six, so the source is minimal. For $e=1$ it is four, so at most one scaling is possible.
+
+Assume that scaling is possible. The integral change-of-variables criterion [5, VII.1.3(d)] permits $x=4X+r,\ y=8Y+4sX+w$ with integral parameters. Writing $f(x)=x(x-A)(x-B)$, the necessary conditions include
+\[
+ 4\mid w,\qquad 3r-A-B\equiv s^2\bmod4,\qquad
+ f'(r)\equiv0\bmod2,\qquad f(r)\equiv w^2\bmod64.
+\]
+The derivative makes $r$ odd. Since $A+B\equiv2\bmod4$, the second condition forces $r\equiv1\bmod4$. If $A,B\equiv3\bmod4$ then $v_2(f(r))=2$, contradicting $16\mid w^2$. Thus $A,B\equiv1\bmod4$.
+
+Write $U=(A+B)/2\equiv1\bmod4$ and $V=(A-B)^2/16\equiv0\bmod16$. In (2), $X=4X',\ Y=8Y'+4X'$ gives the integral equation
+\[
+ Y'^2+X'Y'=X'^3+\frac{U-1}{4}X'^2+\frac{V}{16}X'.
+\]
+Thus $\beta\ge2$ when $\alpha=1$. In all cases $\beta-\alpha=1$. Uniqueness follows from Section 2.\hfill$\square$
+
+In particular, for a triple of roots with two equal smaller gap valuations and the third valuation at least four larger, the isolated root is the one outside the close pair. An even change in all three valuations by rescaling gives precisely the lemma's hypotheses.
+
+\topic{4 \quad THE EIGHT-VERTEX TREE}{Five occurrences of a real period}
+Let $M$ be the middle trivalent vertex of $T_8$. Its two full-2-torsion neighbors come from the two outer roots. Write the consecutive positive gaps of its monic cubic as $u,v$. The two products $u(u+v)$ and $v(u+v)$ must be rational squares by the quotient formula of Section 2. Thus $u/(u+v)$ and $v/(u+v)$ are squares. Clearing denominators gives
+\[
+ M:\quad y^2=x(x-Da^2)(x-Dc^2),\qquad
+ a^2+b^2=c^2,\quad (a,b)=1,\quad a,b,D>0.
+\]
+Here $D$ can be taken squarefree integral by rescaling. Let $L,H,R$ be the quotients at the smallest, middle and largest roots of $M$. The root sets on $L,R$, with the dual point at zero, are
+\[
+ L:\ -D(c+a)^2,\ -D(c-a)^2,\ 0,\qquad
+ R:\ 0,\ D(c-b)^2,\ D(c+b)^2 .
+\]
+Write $L_s,L_m$ for the remaining neighbors at the smallest and middle roots of $L$ and $R_m,R_l$ for those at the middle and largest roots of $R$.
+
+The even leg of a primitive Pythagorean triple is divisible by four. At $M$ the excess valuation of the close gap is at least four. At either neighbor let $z=a$ or $b$ respectively. If $z$ is even, $c\pm z$ are odd and their squares differ by $4cz$, of valuation at least four. If $z$ is odd, one of $c\pm z$ has valuation one and the other at least three, since their product is the square of the even leg. In each case the lemma applies.
+
+Using (1), normalize all periods by $\om_M$. The left pair is ordered, and braces denote the unordered right pair.
+\[
+\begin{array}{c|cccc|cc}
+ & M& L &R &H & (L_s,L_m)& \{R_m,R_l\}\\ \hline
+ a\text{ even}&1&1&1&1/2&(1,1/2)&\{1,1/2\}\\
+ b\text{ even},\ v_2(c+a)=1&1&2&1/2&1/2&(4,1)&\{1/4,1/4\}\\
+ b\text{ even},\ v_2(c-a)=1&1&2&1/2&1/2&(2,2)&\{1/4,1/4\}
+\end{array}                                                        \tag{3}
+\]
+For example, when $a$ is even, the isolated roots at $M,L$ are $Dc^2,0$. At $R$ precisely one of the two leaf roots is isolated. When $b$ is even, the isolated roots at $M,R$ are both zero, and at $L$ the isolated root uses the factor $c\pm a$ of valuation one. This proves the table.
+
+\lead{Consequences.} No more than three leaves have one period. Among the four outer leaves at most two do. Exactly five vertices share a period only in the first row, with three trivalent vertices and two leaves. Conversely $a=4,b=3,c=5$ and any positive squarefree $D$ give such a tree. Section 11 checks that the tree exhausts the class.
+
+\smallskip
+For $(a,b,c)=(4,3,5)$ each label below gives the vertex and $\om/\om_M$. The five occurrences of 1 split into three centres and two leaves.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(372,75)
+\color{rulegray}
+\put(51,60){\rotatebox{-22}{\rule{31pt}{.8pt}}}
+\put(51,24){\rotatebox{22}{\rule{31pt}{.8pt}}}
+\put(112,42){\rule{57pt}{.8pt}}\put(203,42){\rule{57pt}{.8pt}}
+\put(186,16){\rule{.8pt}{18pt}}
+\put(292,48){\rotatebox{22}{\rule{31pt}{.8pt}}}
+\put(292,36){\rotatebox{-22}{\rule{31pt}{.8pt}}}
+\color{jade}
+\put(34,64){\makebox(0,0){$L_s\ \mathbf{1}$}}
+\put(95,42){\makebox(0,0){$L\ \mathbf{1}$}}
+\put(186,42){\makebox(0,0){$M\ \mathbf{1}$}}
+\put(277,42){\makebox(0,0){$R\ \mathbf{1}$}}
+\put(338,64){\makebox(0,0){$R_m\ \mathbf{1}$}}
+\color{ink}
+\put(34,20){\makebox(0,0){$L_m\ 1/2$}}
+\put(186,8){\makebox(0,0){$H\ 1/2$}}
+\put(338,20){\makebox(0,0){$R_l\ 1/2$}}
+\end{picture}
+\end{center}
+
+\topic{5 \quad CONSEQUENCES}{Exact sizes and the odd-rank restriction}
+Here are upper bounds inside a single rational isogeny class. In the middle column we impose only the period and rational 2-rank. The right column adds equality of regulators and assumes that the rank is odd. Both columns therefore bound the full BSD multiplicity under the respective hypotheses.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Graph & Period and 2-rank & Also regulator, odd rank\\
+\midrule
+$L_n$, $1\le n\le4$ & $\min(n,3)$ & $\lceil n/2\rceil$\\
+$T_4$ & 2 & 2\\
+$T_6,T_8$ & 3 & 2\\
+$R_4$ & 4 & 1\\
+$R_6$ & 6 & 2\\
+$S$ & 4 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Upper bounds in Theorem A.} Every one-prime graph contributes at most three equal tuples. For $T_8$ this uses the separation into vertices of rational 2-rank two and one, then (3). In a mixed graph the factor $T_4$ contributes at most two, and every other factor has at most three vertices. The product lemma leaves only $1,2,3,4,6$. Four requires two factors of size two in the fibre. Six requires all of $R_6$. In particular, no full tuple occurs exactly five times. Indeed, a set of five forces $R_6$ already from the middle column. The product lemma then fills the missing corner for the entire BSD tuple.
+
+\lead{Odd rank.} At odd rank the regulator identity forces the degree of \emph{any} isogeny between equal tuples to be a square. In a prime-power tree this puts all such vertices in one color of its bipartition, by parity of path length. In a product we apply this argument separately to each factor. A two-vertex path contributes at most one, a path of length two or three at most two, and a star at most two by (1).
+
+For $T_6$ either color has only two leaves and a centre, with different rational 2-ranks. For $T_8$ the centres in either color number at most two. The leaf $H$ has the opposite color to all four outer leaves. Table (3) bounds the multiplicity among those four by two. This proves the odd-rank bound. It uses only the period, regulator, rational 2-rank and membership in one rational isogeny class.
+
+A distinct pair in odd rank has a cyclic isogeny of degree $4,9,16$ or $25$. At most one coordinate can vary, and even distances along one prime axis are two or four. Distance four occurs only at 2, and distance two only at $2,3,5$ [4]. A path of $p$-isogenies without backtracking has cyclic kernel. Indeed each step maps the surviving line of $p$-torsion to the dual kernel line, which the next step preserves injectively.
+
+\lead{Why equality needs a proof.} Equal periods and local orders do not control the free index or the group structure of $\Sha$. The remaining sections give exact witnesses for the lower bounds. In particular, the last family member has equal local factors, periods and torsion on all six vertices, but two different regulators.
+
+
+\topic{6 \quad ODD RANK}{A sharp rank-one example}
+For $h:E\to F$ of prime degree $p$ put $s_h=\dim_{\F_p}\Sel^{h}(E/\Q)$. The exact sequence and Cassels' formula [7, (9.2)] give
+\[
+ \begin{gathered}
+ 0\longrightarrow F(\Q)/hE(\Q)\longrightarrow\Sel^h(E/\Q)
+       \longrightarrow\Sha(E)[h]\longrightarrow0,\\
+ p^{s_h-s_{\dual}}=\frac{\#E(\Q)[h]}{\#F(\Q)[\dual]}
+             \frac{\om_F\prod_\ell c_\ell(F)}{\om_E\prod_\ell c_\ell(E)}.
+ \end{gathered}                                                     \tag{4}
+\]
+With no rational $p$-torsion on either side, the two rational cokernels have orders $m_h,m_{\dual}$ and their product is $p^r$. Thus $r\le s_h+s_{\dual}$. Equality makes both kernels on $\Sha$ zero, whence $\Sha[p]=0$ on both sides by composition.
+
+\lead{Descent convention.} For $p=3$ let $K$ be the quadratic field of a nonzero point of $F[\dual]$. Evaluating the Weil pairing against this point, after restriction of degree two, embeds $\Sel^h$ into the anti-invariant part of $K^\times/K^{\times3}$. Indeed restriction is injective by corestriction, since $2$ is invertible modulo 3. The nontrivial automorphism negates the chosen dual point, hence inverts the Kummer class. Valuations vanish modulo three outside 3 and primes where a Tamagawa number is divisible by three [7, Proposition 4.6 and \S9]. Fixed primes have zero valuation modulo three by anti-invariance. Each split prime retained contributes at most one dimension. With all valuations removed the remaining bound is the unit dimension modulo cubes plus $\dim\Cl(K)[3]$, by taking the cube root ideal.
+
+\lead{A path of degree nine.} Take $A,M,F$ of Cremona class $208a$ in order. In $y^2=x^3-x^2+bx+c$ their pairs $(b,c)$ are
+\[
+ (8,-16),\qquad (-72,496),\qquad (-7352,245104).
+\]
+Their local vectors at $2,13$ are $(4,1),(4,3),(4,1)$. The good orders at $3,5,7$ are $5,9,7$, forcing trivial torsion. Thus $(4,8)$ on $A$ proves positive rank.
+
+For $y^2=f(x)$ the normalized 3-map at kernel abscissa $r$ has
+\[
+ X_0=x+\frac{2f'(r)}{x-r}+\frac{4f(r)}{(x-r)^2},\qquad
+ Y_0=y\,dX_0/dx.                                                     \tag{5}
+\]
+Use $r=0,-16$ for $A\to M\to F$. Substitution verifies both maps. The squared ordinates $-16,-2704$ give kernel field $\Q(i)$ in each case. The real kernels are trivial, as are the cokernels since $[3]$ is surjective on real points. Both forward maps preserve the displayed minimal differentials, so their multipliers are 1 and the periods agree.
+
+For both reverse arrows the descent field is $\Q(i)$, of class number one with no unit contribution. The prime 3 is inert. For $F\to M$ the split prime 13 gives an upper bound of one. For $M\to A$ the actual kernel field $\Q(\sqrt3)$ splits at 13, so the local kernel has order three. By [7, Lemma 4.4] the local cokernel has order $3c_{13}(A)/c_{13}(M)=1$.
+
+Thus $s_{M\to A}=0$, $s_{F\to M}\le1$. The ratios of local products in the forward direction are $3$ and $1/3$. Nonnegativity in (4) gives dimensions $(1,0)$ and $(0,1)$ in forward, reverse order. Rank is one, both endpoint 3-parts vanish and the forward free indices are 3 and 1. The composite is cyclic of degree nine since the second kernel is distinct from the first map's dual kernel (their fields differ). The endpoints have equal regulators and full groups, attaining the odd-rank bound.
+
+\topic{7 \quad ONE TWIST FAMILY}{Every size at rank two}
+For a nonzero integer $t$, let $E_i(t)$ have the equation
+\[
+             y^2=x\big(x^2+A_i t x+B_i t^2\big).
+\]
+The coefficients and arrow directions are as follows.
+\[
+ \begin{array}{c|rrrrrr}
+ i&1&2&3&4&5&6\\ \hline
+ A_i&11&-22&-13&26&-181&362\\
+ B_i&32&-7&128&-343&8192&-7
+ \end{array}
+ \qquad
+ \begin{array}{ccccc}
+ 1&\overset3\longrightarrow&3&\overset3\longrightarrow&5\\
+ {\scriptstyle 2}\downarrow&&{\scriptstyle 2}\downarrow&&{\scriptstyle 2}\downarrow\\
+ 2&\overset3\longrightarrow&4&\overset3\longrightarrow&6
+ \end{array}
+\]
+The equations are simultaneous quadratic twists. The six values
+$256(A_i^2-3B_i)^3/(B_i^2(A_i^2-4B_i))$ of $j$ are independent of $t$ and distinct. The class is $R_6$ by [4], since it has a 3-chain and a 2-edge.
+
+\lead{The four partitions.} A string of subscripts denotes one full BSD fibre. The column $D$ identifies the same models as twists of Cremona $98a$ by $D$, with $D$ the signed squarefree part of $7t$. This label is unnecessary for the proof.
+\begin{center}
+\begin{tabular}{rrll}
+\toprule
+$t$ & $D$ & Fibres & Sizes\\
+\midrule
+$-22$ & $-154$ & $1\mid2\mid3\mid4\mid5\mid6$ & $1+1+1+1+1+1$\\
+$170$ & $1190$ & $135\mid246$ & $3+3$\\
+$182$ & $26$ & $123456$ & $6$\\
+$32522$ & $4646$ & $1256\mid34$ & $4+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four parameters are squarefree and twice an odd number. Each displayed model is minimal at 2 since $v_2(c_4)=6$. At every odd bad prime either $v_\ell(c_4)<4$ or $v_\ell(\Delta)<12$, using
+\[
+ c_4=16(A_i^2-3B_i)t^2,\qquad \Delta=16B_i^2(A_i^2-4B_i)t^6 .
+\]
+
+\lead{Maps and periods.} On an odd subscript write $a=A_i t$, $b=B_i t^2$. The vertical quotient has $X=x+a+b/x$, $Y=y(1-b/x^2)$. Its real source is connected and target disconnected, so both kernel and cokernel have order two. Since $dX/(2Y)=dx/(2y)$ between minimal models, the multiplier is one. The vertical periods agree.
+
+For the upper horizontal maps use (5) at $r=-4t$, adding $8t,56t$ respectively to $X_0$. Direct substitution gives the target equations with $Y=Y_0$. The values $f(r)$ are $-16t^3,-784t^3$. Since multiplication by 3 is surjective on real points, the horizontal period ratio is $1/3$ for negative $t$ and 1 for positive $t$. The lower arrows also follow by quotienting by the rational 2-torsion. It suffices to compare one row and one column by Section 1.
+
+\topic{8 \quad TWO-DESCENT}{Four rank certificates}
+Each curve has the point $T=(0,0)$. Reduction at 3 gives order 6 for all four parameters $t$. A second good reduction, at $19,37,19,43$ respectively in increasing $t$ order, gives $22,40,22,52$. Prime-to-residue-characteristic torsion injects at good primes, so the common torsion is exactly $\Z/2$.
+
+The following points $P,Q$ lie on $E_i(t)$. The last column lists three pairs $(q,r)$ consisting of a good prime and a simple root modulo $q$.
+\begin{center}\small
+\begin{tabular}{rrlll}
+\toprule
+$t$ & $i$ & $P$ & $Q$ & $(q,r)$\\
+\midrule
+$-22$&3&$(11,847)$&$(242,6776)$&$(3,0),(5,0),(23,4)$\\
+$170$&1&$(64,8192)$&$(115200,39417600)$&$(3,0),(11,5),(23,3)$\\
+$182$&1&$(126,12936)$&$(338,25012)$&$(3,0),(5,0),(11,5)$\\
+$32522$&3&$(93058,98707168)$&$(329728,185801728)$&$(3,0),(5,0),(11,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the squareclass homomorphism $x-r$ on the reduction, taking $f'(r)$ at the root and 1 at infinity. Encoding nonsquares by 1 on the columns $P,Q,T$, the four lists of rows are
+\[
+ (111,011,101),\quad(011,001,101),\quad(111,011,101),\quad(001,111,011).
+\]
+All are invertible over $\F_2$, proving rank at least two.
+
+\lead{Upper bound.} For the first vertical edge and its dual the isogeny Selmer groups are represented by classes on their respective targets $y^2=x(x^2+ax+b)$. A signed squarefree divisor $d$ of $b$ must give a locally soluble quartic [8, (7)--(8)]
+\[
+                 V^2=dX^4+aX^2Z^2+(b/d)Z^4 .
+\]
+Exclude $d<0$ when $a^2<4b$. At each prime dividing $14t$, normalize a primitive pair to $X=1$ or $Z=1$ and test all residues of the other coordinate against square residues. Use $2^{10}$, $7^4$ and $q^2$ for the remaining primes. These necessary tests leave
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+$t$ & On $E_1$ for $E_2\to E_1$ & On $E_2$ for $E_1\to E_2$\\
+\midrule
+$-22$&$1,2,11,22$&$-7,-2,1,14$\\
+$170$&$1,2$&$-119,-34,-7,-2,1,14,17,238$\\
+$182$&$1,2,7,14$&$-14,-7,1,2$\\
+$32522$&$1,2,161,322$&$-322,-7,1,46$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the two dimensions sum to at most four. The isogeny Selmer sequence [9, Theorem 2.1] subtracts one dimension from that bound, from the target's rational 2-torsion modulo the image of the source's. Thus on both endpoints $\dim\Sel_2\le3$. Rank is two and both 2-parts of $\Sha$ vanish. The 3-isogenies transport this to the other four curves.
+
+For instance, on target 1 at $t=182$, taking $d=13e$ forces $13\mid V$. After division by 13, reduction modulo 13 gives a quadratic in $X^2,Z^2$ of discriminant $-7\cdot14^2$. This is a nonsquare, so no primitive pair is possible. The four positive divisors left are $1,2,7,14$.
+
+\topic{9 \quad THREE-DESCENT}{When a sextuple splits}
+The local vectors in Section 10 separate the two rows for $t=-22,170$. For $t=182,32522$ the vertical data agree. On the first vertical edge in these latter cases, (4) gives equal Selmer dimensions. Both isogeny kernels on $\Sha$ vanish by Section 8. The rational cokernel orders therefore agree. Each has a torsion factor two, so the free indices are both two. The regulators and groups agree on this edge. The product lemma gives the same equality on the other two vertical edges. For $t=-22$ the periods also separate the columns, proving the singleton row of the table.
+
+For $t>0$ the horizontal periods, torsion and labelled Tamagawa numbers agree along each row. The kernels of both upper forward maps have field $\Q(\sqrt{-t})$. By the Weil pairing the dual field is $K=\Q(\sqrt{3t})$. All Tamagawa numbers are prime to 3 and the prime above 3 is ramified. The bound of Section 6 leaves one dimension for units and at most $\dim\Cl(K)[3]$ more. The latter is at most $0,0,1$ for $t=170,182,32522$ respectively, by Section 10.
+
+For $t=170,182$ both Selmer dimensions on each arrow are at most one by (4). Rank two forces equality and zero 3-parts on both sides. The free indices are three. We obtain two triples at $170$ and one sextuple at $182$.
+
+\lead{The common quotient at $t=32522$.} Write $M=E_3(t)$ and take both arrows $h:M\to A$ with $A=E_1(t)$ or $E_5(t)$. For the leftward arrow use (5) with $r=16t/3$ and set $X=(X_0-112t/3)/9,\ Y=Y_0/27$. The rightward arrow is already given in Section 7. For each of $P,Q,P+Q,P-Q$ in Section 8, the reduction of its image is nonzero after multiplication by $\#A(\F_q)/3$, with the primes and orders shown in that order.
+\[
+\begin{array}{c|c|c}
+ A & q & \#A(\F_q)\\ \hline
+ E_1 & 11,11,11,17 &12,12,12,12\\
+ E_5 & 5,5,5,53 &6,6,6,60
+\end{array}
+\]
+The test kills any reduction divisible by three, by Lagrange's theorem. These four combinations represent all lines in $\F_3^2$, so the images of $P,Q$ are independent in $A(\Q)/3A(\Q)$. Since the rank is two and the cokernel is killed by 3, each outgoing index is one. The dual index is nine. Thus $\Reg(A)=9\Reg(M)$ in both cases.
+
+On the left edge we use (4) to pass the bound from $E_1\to M$ to its dual. On the right edge the bound already applies to $M\to E_5$. Hence $s_h=s_{\dual}\le2$. The dual rational cokernel exhausts its Selmer group, so $\Sha(A)[\dual]=0$ and $\dim\Sha(M)[h]=2$. The isogeny Selmer sequence [7, \S9] gives $\dim\Sel_3(M)\le4$, whence $\dim\Sha(M)[3]\le2$. Therefore both outgoing kernels equal $\Sha(M)[3]$. Fisher [8, Theorem 3.1(ii)] identifies the image on $\Sha$ with the orthogonal complement of the dual kernel under the Cassels--Tate pairing, without a finiteness hypothesis. Here that kernel is zero, so both maps are surjective. Both endpoints have group
+\[
+                     \Sha(M)/\Sha(M)[3],\qquad \Sha(M)[3]\simeq(\Z/3)^2 .
+\]
+We have determined the subgroup killed by three. No assumption on higher powers or finiteness enters. The product lemma proves the claimed $4+2$ partition, completing the construction.
+
+\topic{10 \quad CHECKABLE ARITHMETIC}{Local indices and norm relations}
+\lead{Tamagawa numbers.} In the following table the entries in each vector are ordered by the listed primes. Each of the three columns gives the pair of vectors at vertices $1,2$, $3,4$, or $5,6$.
+\begin{center}\small
+\begin{tabular}{rllll}
+\toprule
+$t$ & bad primes & $1,2$ & $3,4$ & $5,6$\\ \midrule
+$-22$ & $2,7,11$ & $414\,/\,422$ & $434\,/\,462$ & $414\,/\,422$\\
+$170$ & $2,5,7,17$ & $4212\,/\,4224$ & $4212\,/\,4224$ & $4212\,/\,4224$\\
+$182$ & $2,7,13$ & $442\,/\,442$ & $442\,/\,442$ & $442\,/\,442$\\
+$32522$ & $2,7,23,101$ & $4442\,/\,4442$ & $4442\,/\,4442$ & $4442\,/\,4442$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $414$ means $(4,1,4)$. One can use Tate's algorithm or the following recurrence. For $F=y^2-f(x)$ let $D(F)$ be $q$ times the measure of the integral affine solutions using the residue differential $dx/F_y=-dy/F_x$. Count each smooth residue once. For each singular residue $(u,v)$ with $q^2\mid F(u,v)$, add
+$D(F(u+qX,v+qY)/q^2)$. The other singular residues cannot lift. A smooth residue disc has measure $1/q$, and the differential is unchanged under the substitution. The process terminates on all the listed models. The disc at infinity contributes one in these units. If $n$ affine residues are smooth at the root, minimality gives $c_q=(1+D(F))/(1+n)$ by the smooth reduction description of $E_0$ [5, VII.2].
+
+\lead{A local calculation.} For $E_1(182)$ and $q=2$, start with
+\[
+              F=y^2-x^3-2002x^2-1059968x.
+\]
+At the root the only smooth point is $(1,1)$ and $(0,0)$ gives a child. Its equation is $y^2-2x^3-2002x^2-529984x=0$. Both $(0,0)$ and $(1,0)$ now give children. Continuing, the total numbers of smooth residues and passing singular residues at each depth, summed over the nodes at that depth, are
+\[
+\begin{array}{c|rrrrrrrr}
+\text{depth}&0&1&2&3&4&5&6&7\\\hline
+\text{smooth}&1&0&2&0&0&0&0&4\\
+\text{passing}&1&2&1&1&1&1&2&0
+\end{array}
+\]
+Thus $D(F)=7$ and $c_2=(1+7)/(1+1)=4$.
+
+For the three models in Section 6, $v_{13}(\Delta)=1,3,1$. At 2 the cubic is $x^3-x^2+8x\bmod16$. A scale by 2 would force $r$ even, $3r-1$ a square modulo 4 and $f(r)=0\bmod16$ as in Section 3. The first two require $r=2\bmod4$, giving $f(r)=4\bmod16$.
+
+\lead{Class groups.} For $m=3t=510,546,97566$, the discriminant is $4m$. Minkowski gives generators above primes at most $\sqrt m$. Inert primes are principal and ramified classes vanish modulo 3. For each remaining split prime $p$ use a relation $(p,a,b)$ from $N(a+b\sqrt m)=a^2-mb^2$. Since $(a,b)=1$, only one prime over each split divisor occurs. When $v_p(N)$ is prime to 3 and every other split factor is already generated or has exponent divisible by 3, the relation eliminates $p$ modulo 3.
+
+For $510$ the triples are $(19,15,1),(11,15,2),(13,17,1)$. For $546$ use $(5,14,1),(17,23,1)$. For $97566$ retain one prime over 5 and use the 37 triples in the appendix. Hence $\dim\Cl(K)/3\Cl(K)\le0,0,1$ respectively. These dimensions equal the 3-ranks. Only upper bounds are needed.
+
+\topic{11 \quad THE REAL PERIOD ALONE}{All six counts occur infinitely often}
+\lead{Proof of Theorem C.} By Shiga [2, Theorem 1.1], equal full real periods imply rational isogeny, and six is the upper bound. In a product graph a period fibre cannot have size five. Its size would be the product of two positive integers each at most four. The smaller one-prime graphs are excluded by size or Section 2. Thus (3) gives the precise criterion for five, including the split by rational 2-rank.
+
+Here are four families covering all sizes. Each row gives the complete partition by full period. Throughout, $D$ ranges over positive squarefree integers.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Graph & Curve in the class & Multiplicities\\
+\midrule
+$T_8$ & $y^2=x(x-9D)(x-25D)$ & $1+2+2+3$\\
+$T_8$ & $y^2=x(x-16D)(x-25D)$ & $5+3$\\
+$T_6$ & $y^2=x(x+D)(x+49D)$ & $4+2$\\
+$R_6$ & $E_1(2D)$ of Section 7, $D$ odd & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Eight vertices.} In the first two rows both extreme roots give neighbors with full rational 2-torsion. Each neighbor has two further arrows besides its dual. The resulting paths without backtracking give distinct cyclic kernels. Two such kernels cannot give isomorphic rational targets. Indeed $\operatorname{End}_{\Q}(M)=\Z$, so the rational homomorphisms to any isogenous curve form a free group of rank one. A proper multiple of a map has noncyclic kernel. The eight vertices exhaust the class by Kenku's bound [4, Theorem 4.3]. Now use the third and first rows of (3) respectively.
+
+\lead{Six vertices with two different periods.} Write $L$ for the curve of the third row. Its quotient $R$ at zero has roots $0,36D,64D$. There is no further full neighbor. At the smallest root of $L$ and largest root of $R$ the products of the two differences are $49\cdot48D^2$ and $64\cdot28D^2$, both nonsquares. Middle roots are excluded by sign. Thus the graph is $T_6$ by [4].
+
+The isolated roots are $0$ at $L$ and $36D$ at $R$. Indeed the three gap valuations after removing $D$ are $0,0,4$ and $2,2,6$, respectively. By Sections 2--3, relative to $L$, the periods in order $L,R,L_s,L_m,R_m,R_l$ are
+\[
+                  1,\quad 1,\quad 1,\quad 1/2,\quad 1,\quad 1/2 .
+\]
+
+\lead{Six equal periods.} For all $t=2D$ in the last row the minimality test of Section 7 still holds. At odd primes other than 7 the discriminant valuation is 0 or 6, and at 7 the valuation of $c_4$ is at most two. The sign of $t$ makes all horizontal period ratios one. Vertical periods agree as before.
+
+In each row varying $D$ gives infinitely many $\Q$-isomorphism classes since its $j$ is different from $0,1728$. Each period determines a single isogeny class of at most eight vertices, so each stated multiplicity occurs at infinitely many distinct periods.\hfill$\square$
+
+\topic{12 \quad DEGREE SIXTEEN}{Two pairs pass the same local tests}
+In a $T_8$ tree, a pair at distance four consists of a left and a right outer leaf. We call it a cross pair. Does one matching cross pair force a second? The real period and the prime-labelled Tamagawa numbers give a positive answer to their part of this question.
+
+\lead{Proposition.} If a cross pair has equal periods and equal Tamagawa numbers at every prime, the remaining two outer leaves do as well.
+
+Indeed (3) requires $a$ even. Put $u=c+a,\ v=c-a,\ w=c+b,\ z=c-b$. The leaf at the right root $Dw^2$ or $Dz^2$ whose factor $w$ or $z$ has valuation one pairs with $L_s$ by Section 3. The other pairs with $L_m$. The quotient formula gives $y^2=x(x^2+ADx+BD^2)$ with the following discriminant squareclasses.
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+ & $A$ & $B$ & $\Delta\bmod\Q^{\times2}$\\ \midrule
+$L_s$ & $4u^2-2v^2$ & $v^4$ & $ca$\\
+$L_m$ & $4v^2-2u^2$ & $u^4$ & $-ca$\\
+$R_m$ & $2w^2-4z^2$ & $w^4$ & $-cb$\\
+$R_l$ & $2z^2-4w^2$ & $z^4$ & $cb$\\ \bottomrule
+\end{tabular}
+\end{center}
+Thus the two left-to-right discriminant ratios have the same squareclass.
+
+\lead{Additive primes.} At odd primes the untwisted centre is semistable. A ramified twist has type $I_n^*$, $n\ge0$. At 2 set $k=v_2(a)\ge2$. Since $v_2(j(M))=8-4k$, the potentially good case is ordinary and [6, Theorem 3.2] gives a good quadratic twist. In the potentially multiplicative case use [6, Lemma A.2]. Choose the quadratic extension at $M$. Good or split multiplicative reduction over it persists under isogeny. With $N$ its norm subgroup, [6, Theorem 6.1] gives on each edge the ratio of Tamagawa numbers as the ratio of $2^{\mathbf1_{\Delta\in N}}$. This telescopes. The discriminant ratio is a norm precisely for equal Tamagawa numbers, simultaneously in both positions.
+
+\lead{Multiplicative primes.} Write $n=-v_\ell(j)$. For odd $\ell\mid c$ all four exponents are $v_\ell(c)$. For odd $\ell\mid a$ the two sides have exponents $(e,e)$ and $\{4e,16e\}$, with $e=v_\ell(a)$. For $\ell\mid b$ the sides switch and $e=v_\ell(b)$. These follow from $c_4=16(A^2-3B)$ and $\Delta=16B^2(A^2-4B)$ at $D=1$, using $wz=a^2$, $uv=b^2$. At 2 the same pattern as for $\ell\mid a$ holds with $e=k-2>0$. Indeed the valuation pairs for $(c_4,\Delta)$ are $(4,k+10)$ twice, $(8,4k+16)$ and $(12,16k+4)$, since the valuations of $w,z$ are $1,2k-1$.
+
+Splitness is common. The Tamagawa number is $n$ in the split case and $\gcd(2,n)$ otherwise [6]. Thus the two comparisons agree here too. Good primes contribute ones. \hfill$\square$
+
+\lead{Torsion is a separate test.} Let $\operatorname{sf}$ denote positive squarefree part. A half of $(0,0)$ must have $x=\pm D\sqrt B$ by duplication, and then $(y/x)^2=D(A\pm2\sqrt B)$. Substitution gives the exact conditions for a rational point of order four.
+\[
+\begin{array}{c|cccc}
+ &L_s & L_m & R_m & R_l\\ \hline
+D & 1\ \text{or}\ \operatorname{sf}(ca) & 1 &\operatorname{sf}(cb) & \text{never}
+\end{array}
+\]
+For example, at $(40,9,41,410)$ the pair $L_s,R_l$ has common vector $(4,2,4,4)$ at $2,3,5,41$ but only $L_s$ admits such a half. The other pair has vector $(2,2,4,4)$ and 2-primary torsion of order two on both sides.
+
+\topic{13 \quad THE TWISTS}{Exactly one pair has equal BSD data}
+\lead{Theorem D.} In Section 4 take $(a,b,c)=(4,3,5)$ and
+\[
+ D=3p,\qquad p\ \text{prime},\qquad p\equiv43\ \text{or}\ 67\pmod{120}.
+\]
+Both period-compatible cross pairs have matching rational groups and matching Tamagawa numbers at every prime. Yet
+\[
+ \boxed{\mathcal B(L_s)=\mathcal B(R_m),\qquad
+        \mathcal B(L_m)\ne\mathcal B(R_l).}
+\]
+More precisely, the rank $r$ is at most one. Put $S_X=\Sha(X/\Q)[2^\infty]$ and $U=(\Q_2/\Z_2)^{1-r}$. Then
+\[
+ S_{L_s}\simeq S_{R_m}\simeq S_{L_m}\simeq U,\qquad
+ S_{R_l}\simeq U\oplus(\Z/2)^2.
+\]
+In rank one $\Reg(L_m)=4\Reg(R_l)$. This occurs already for $p=43$. Dirichlet's theorem gives infinitely many such isogeny classes with exactly one matching cross pair, since the prime $p$ occurs in the bad reduction set. The infinitude statement allows both ranks.
+
+\lead{Local calculations.} The centre has roots $0,16D,25D$. Write $C_X=\om_X\prod_\ell c_\ell(X)$. The coefficients use the convention in Section 12. The column $s$ gives the scaling $x=s^2X,\ y=s^3Y$ to a minimal equation at $D=129$.
+\begin{center}\small
+\begin{tabular}{crrccccc}
+\toprule
+ & $A$ & $B$ & $s$ & $\om/\om_M$ & $(c_2,c_3,c_5,c_p)$ & $C/C_M$\\ \midrule
+$M$ & $-41$ &400&1&1&$(4,4,4,4)$&1\\
+$L$ &82&81&1&1&$(4,4,2,4)$&$1/2$\\
+$R$ &$-68$&256&2&1&$(4,4,2,4)$&$1/2$\\
+$L_s$ &322&1&1&1&$(4,2,1,2)$&$1/16$\\
+$L_m$ &$-158$&6561&1&$1/2$&$(2,4,1,4)$&$1/16$\\
+$R_m$ &112&4096&4&1&$(4,2,1,2)$&$1/16$\\
+$R_l$ &$-248$&16&2&$1/2$&$(2,4,1,4)$&$1/16$\\ \bottomrule
+\end{tabular}
+\end{center}
+Use (3) for periods. At $2,3,5$ the ratio $p/43$ is a local square, so one calculation at $D=129$ suffices. Apply the minimality and counting tests of Sections 3 and 10. At $p$, $\Delta$ has valuation six. The first substitution $x=pX,y=pY$ gives $Y^2=pX(X^2+3AX+9B)$. Each simple root of the cubic modulo $p$ gives one surviving branch with $p$ smooth solutions at the next step. Thus $c_p$ is one plus the number of roots. Use the squareclasses in Section 12 and
+\[
+ \left(\frac{-1}{p}\right)=\left(\frac3p\right)=\left(\frac5p\right)=-1.
+\]
+The rational 2-primary torsion has order four on $M,L,R$ and two on each outer leaf. For the split cubics only the largest root can have a half. Translate it to zero and use the test of Section 12. The new $(A,B)$ on $M,L,R$ are $(34,225),(82,81),(124,3840)$. The last $B$ is nonsquare. In all remaining tests $A\pm2\sqrt B$ has prime factors only among $2,3,5$, so $D(A\pm2\sqrt B)$ has odd valuation at $p$. Odd torsion is common by duality.
+
+\topic{14 \quad THE DESCENT}{Six small isogeny Selmer groups}
+Orient the two arrows from $M$ to $L,R$ and the four arrows from those vertices to the outer leaves. For each arrow $h$ the target determines its name in this table. The last row gives the entire isogeny Selmer group in squareclasses.
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+Target & $L$ & $R$ & $L_s$ & $L_m$ & $R_m$ & $R_l$\\ \midrule
+First tests & $\{\pm1,\pm D\}$ & $\{1,D\}$ & $\{1,D\}$ & $\{1,D\}$ & $\{1\}$ & $\{1,D\}$\\
+$\Sel^h$ & $\{1,-D\}$ & $\{1,D\}$ & $\{1\}$ & $\{1\}$ & $\{1\}$ & $\{1,D\}$\\ \bottomrule
+\end{tabular}
+\end{center}
+\lead{The first row.} Put the chosen source root at zero. The dual kernel on the quotient is generated by $(0,0)$, so the Kummer class on the target is given by $x$ away from the kernel. Use Section 8 with $a=AD$, $b=BD^2$ and signed squarefree divisors $d$ of $b$. Since $B>0$, discard negative $d$ if $A<0$ or $A^2<4B$.
+
+At $2,3,5$ put $D_0=129$ and replace the factor $p$ in $d$, if present, by 43 to obtain $d_0$. The ratios $D/D_0=p/43$ and $d/d_0\in\{1,p/43\}$ are local squares. Writing them as $s^2,t^2$, respectively, the change from $(D_0,d_0)$ to $(D,d)$ is $(X,Z,V)\mapsto(X,tZ/s,tV)$. Normalize $X,Z$ to be integral with at least one unit. The quartic forces $V$ integral as well.
+For each $n=32,27,25$ require a square residue among
+\[
+ d_0 i^4+AD_0 i^2+BD_0^2/d_0,\qquad
+ (BD_0^2/d_0)i^4+AD_0 i^2+d_0,\qquad 0\le i<n.
+\]
+These are both primitive charts. The displayed finite loops give the first row. The tests only exclude classes.
+
+\lead{At the moving prime.} For $d=D$ we need $V^2=D(X^4+AX^2Z^2+BZ^4)$. Thus $p\mid V$, so the parenthesis vanishes modulo $p$ and $Z$ is a unit. Put $x=X/Z$. For $L$ the polynomial $(x^2+1)(x^2+81)$ has no root there. The point at $-D$ supplies $-D$, so closure excludes $-1$ too. On $R$ the point at $4D$ supplies $D$.
+
+For $L_s$ the discriminant in $x^2$ is $144^2\cdot5$, a nonsquare. For $L_m$ a root would give
+\[
+             (x+81/x)^2=158+162=320,
+\]
+also a nonsquare.
+
+\lead{The extra class.} For $R_l$ and $d=D$, take $(X,Z,V)=(1,4,129)$ at $D_0$. This handles the fixed places by transfer and the real place by positivity. At $p$, take $u^2=15\bmod p$. Then $x=8+2u$ is a nonzero root of $f=x^4-248x^2+16$ with $f'(x)=128xu\bmod p$ nonzero. Lift it with $V=0$. Elsewhere at finite primes the curves have good reduction, the residue characteristic is odd and $D$ is unramified. Apply [7, Lemma 4.5].
+
+\lead{A check by hand.} For $R_m$ try the eight positive squarefree products of $2,3,43$. Modulo 27 only $1,43$ survive. Modulo 5 the list is $1,6,86,129$. Their intersection gives the trivial group. In fact the moduli 27 and 5 alone give the same first row in all six columns. We use this observation in Section 17.
+
+\topic{15 \quad THE GLOBAL COMPARISON}{Why the extra class separates the pairs}
+For $h:X\to Y$ put $k_h=\#S_X[h]$, and let $t_X$ be the rational torsion order. The rational cokernel maps onto the free cokernel of order $m_h$ with kernel of order $2t_Y/t_X$, since the torsion image has order $t_X/2$. Apply (4) to $h$ and $\dual$, using $m_hm_{\dual}=2^r$. This gives
+\[
+ \#\Sel^h=2m_h(t_Y/t_X)k_h,\qquad
+ \frac{m_h^2}{2^r}=\frac{C_Y}{C_X}
+       \left(\frac{t_X}{t_Y}\right)^2\frac{k_{\dual}}{k_h}. \tag{6}
+\]
+These formulas concern finite kernels even if the primary groups are infinite.
+
+\lead{The two inner arrows.} For $M\to L,R$ the last row of Section 14 gives $m_h=k_h=1$. Hence $k_{\dual}=2^{1-r}$ and $r\le1$. The map $h$ embeds $S_M[2]$ into $S_Y[\dual]$. In rank one $S_M=0$, whence $S_Y=0$ as well.
+
+In rank zero, $S_M[2]$ has order at most two. If trivial, then $S_M=0$, so $S_Y=S_Y[\dual]$ would have order two. The Cassels--Tate pairing on a finite 2-primary part is perfect and alternating, regardless of finiteness at other primes [10, Section 1]. This rules out any nontrivial cyclic group. Thus $S_M$ has a unique element of order two. Its finite subgroups are cyclic and nested, since any two generate a finite cyclic 2-group. The finite case being excluded, $S_M\simeq\Q_2/\Z_2$. Now $h(S_M[2])=S_Y[\dual]$ by equality of orders. Also $\dual(hS_M)=2S_M=S_M$. Subtracting an element of $hS_M$ with the same dual image proves $S_Y=hS_M$. In both ranks the three inner groups are $U$.
+
+\lead{The outer arrows.} Put $n=\#\Sel^h$, respectively $1,1,1,2$ in leaf order. Then (6) gives
+\[
+ m_h k_h=n,\qquad k_{\dual}=2^{1-r}m_h^2 k_h.
+\]
+For $s\in S_Y$, take $z\in S_X$ with $2z=\dual(s)$ by divisibility. Then $s-hz\in S_Y[\dual]$. Thus $S_Y=hS_X+S_Y[\dual]$, with intersection $h(S_X[2])$ of order $2^{1-r}/k_h$. Choose a complement inside the $\F_2$-space $S_Y[\dual]$. This gives a direct summand of order $k_{\dual}k_h/2^{1-r}=n^2$. Also $hS_X\simeq U$, since every finite subgroup of $\Q_2/\Z_2$ is the kernel of multiplication by its order. The two predicted groups differ already on 2-torsion.
+
+The odd-primary groups are isomorphic along each edge by duality. In rank zero all regulators are one. In rank one $k_h=1$, so the four outer indices are $1,1,1,2$. The height identity of Section 1 gives leaf regulators $4,4,4,1$ times $\Reg(M)$. Together with Section 13 this proves Theorem D. \hfill$\square$
+
+\lead{A rank-one witness.} For $D=129$ the point $(3240,7560)$ lies on $y^2=x(x-2064)(x-3225)$. The good orders at $7,17$ are $8,20$, so the four rational points killed by two exhaust the torsion. This proves rank one. The degree-16 maps from left to right have free indices $4$ and $8$ respectively.
+
+\lead{A check on the last arrow.} On these models the normalized map from $x(x^2+ax+b)$ has coordinates $x+a+b/x$ and $y(1-b/x^2)$. Translate the root to zero at each step. At $D=129$ the image of the displayed point via $R$ on $R_l$ is exactly
+\[
+ 2Q,\qquad Q=(129/16,-16641/64).
+\]
+The first three leaf images and $Q$ are primitive at 2 modulo torsion. Reduce them respectively at $29,29,19,7$. Neither their abscissae nor those after adding $(0,0)$ occur among $(x^2-b)^2/(4y^2)$ for $y\ne0$ on the reduced curve. This also checks the free indices without approximating heights.
+
+\topic{16 \quad COMPOSITE TWISTS}{A graph computes all six Selmer groups}
+We use a graph on primes, separate from the isogeny tree $T_8$. Even partitions in descent on congruent number curves go back to Feng and Xiong [12--14]. Xiong and Zaharescu treat three isogenies and their duals [15] and study the distribution for one isogeny and its dual in a more general family [16]. Here a single graph and its restriction modulo eight compute the signed squareclasses on all six outward arrows of $T_8$.
+
+\lead{Parameters.} Keep the models of Section 13. Write
+\[
+ D=3N,\qquad N=pq_1\cdots q_s\equiv3\pmod8,
+\]
+with distinct primes greater than five subject to
+\[
+ p\equiv7\bmod12,\quad (5/p)=-1,\qquad
+ q_i\equiv1\bmod12,\quad (5/q_i)=1.
+\]
+Parentheses here denote Legendre symbols. The case $s=0$ recovers exactly the progressions of Theorem D. Join two primes $u,v$ dividing $N$ if $(u/v)=-1$. Reciprocity makes this symmetric, since only $p$ is $3\bmod4$.
+
+A cut is \emph{even} if every vertex has an even number of neighbors on the other side. Represent a cut by the product $m$ of the vertices on the side away from $p$, allowing $m=1$. Write $\mathcal H$ for all $m$ giving even cuts, and $\mathcal H_0$ for those with $m\equiv1\bmod8$. Both are subgroups of the squareclass group. Indeed multiplication corresponds to symmetric difference, the parity conditions are linear, and every $m$ is $1$ or $5\bmod8$.
+
+\lead{Theorem E.} The forward Selmer groups, with the orientations of Section 14, are
+\[
+\begin{array}{c|cccccc}
+ Y & L &R& L_s &L_m &R_m &R_l\\ \hline
+ \Sel^h &\mathcal H_0\langle-D\rangle &
+ \mathcal H\langle D\rangle &\mathcal H_0 &\mathcal H_0 &
+ \mathcal H &\mathcal H_0\langle D\rangle
+\end{array}                                                          \tag{7}
+\]
+Here angle brackets give the subgroup generated by the indicated class. The reverse Selmer orders are the forward orders multiplied respectively by $2,2,8,8,8,8$.
+
+If $\mathcal H=\{1\}$, the group and regulator conclusions of Theorem D hold. Exactly one degree-16 pair matches. For each $s\ge0$ infinitely many such classes exist. Triviality of $\mathcal H$ is necessary and sufficient for the six sizes in Section 14, by the $R_m$ column. Section 19 proves a converse for BSD equality when $\mathcal H_0=\{1\}$.
+
+\lead{Two examples.} Take $p=7$. With $q=61$ there is an edge, so only the empty cut passes. This explains $D=1281$. With $q=109$ there is no edge. Now $\mathcal H=\{1,109\}$ but $\mathcal H_0=\{1\}$. Only the $R$ and $R_m$ entries grow. The distinction comes from the place 2.
+
+\lead{Local constants.} The table of Section 13 still applies, with an extra column of fours at every $q_i$. Indeed $N/43$ is a square at $2,3,5$. At each new odd prime apply the same root count, using the squareclasses of Section 12. At $p$ the signs for $-1,3,5$ are all negative, at each $q_i$ all positive. The torsion proof is unchanged. Hence the ratios of $C$ are unchanged, giving the reverse orders by (4).
+
+\topic{17 \quad LOCAL CONDITIONS}{Proof of the graph formula}
+\lead{The fixed odd primes and the real place.} Write $d$ for a signed squarefree divisor of $BD^2$ as in Section 14. Delete every $q_i$ from $d$ and replace $p$ by 43 if present. At 3 and 5 each deleted factor and $p/43$ are squares. The change of variables in Section 14 therefore applies to the resulting representative $d_0$ at $D_0=129$. Apply the real test and the two charts modulo 27 and 5.
+
+Their intersection is the first row in Section 14. Restoring the factors shows that the original class is uniquely $g m$ with $m\mid N/p$ positive and $g$ in the following list.
+\[
+\begin{array}{c|cccccc}
+Y & L & R & L_s & L_m & R_m & R_l\\ \hline
+g &\{\pm1,\pm D\}&\{1,D\}&\{1,D\}&\{1,D\}&\{1\}&\{1,D\}
+\end{array}
+\]
+Here $gm$ is a squareclass. For $\epsilon=\pm1$ the signed squarefree representative is $d=\epsilon m$ if $g=\epsilon$, and $d=\epsilon D/m$ if $g=\epsilon D$. In the second case the primes of $m$ are precisely the $q_i$ absent from $d$. These necessary tests remove every factor 2.
+
+\lead{The additional primes.} Fix $q=q_i$. For all six targets both roots of $T^2+AT+B$ are distinct nonzero squares modulo $q$. To see this, write $B=b^2$ and inspect the two rows
+\[
+\begin{array}{c|rrrrrr}
+ &L&R&L_s&L_m&R_m&R_l\\ \hline
+ -A+2b&-64&100&-320&320&16&256\\
+ -A-2b&-100&36&-324&-4&-240&240
+\end{array}
+\]
+All entries are nonzero squares since $-1,3,5$ are squares. If the two square roots in a column are $u,v$, the desired roots are $(u+v)^2/4$ and $(u-v)^2/4$.
+
+If $q\nmid d$, the quartic is soluble precisely when $(d/q)=1$. For necessity, take primitive $X,Z$. A unit $X$ gives this immediately. If $q\mid X$, divide by $q^2$ and use the last term and $B=b^2$. For sufficiency take $Z=0$.
+
+If $q\mid d$, put $e=d/D$, a local unit. Then $q\mid V$. Divide by $D$ and reduce to get $eX^4+AX^2Z^2+(B/e)Z^4=0$. Both $X,Z$ must be units. Set $Z=1$. Then $T=eX^2$ is a root of $T^2+AT+B$, so $e$ must be a square. Conversely for square $e$ either root gives a nonzero $X$. The derivative $2eX$ of the substitution is a unit, and the roots in $T$ are simple. Hensel's lemma gives a solution with $V=0$.
+
+For $d=\epsilon m$ the unit tested is $\epsilon m$ if $q\nmid m$, and $\epsilon/[3(N/m)]$ otherwise. For $d=\epsilon D/m$ it is $\epsilon/m$ if $q\nmid m$, and $\epsilon 3(N/m)$ otherwise. Since $\epsilon,3$ are squares, the conditions are
+\[
+ \left(\frac{m}{q}\right)=1\ \ (q\nmid m),\qquad
+ \left(\frac{N/m}{q}\right)=1\ \ (q\mid m).
+\]
+
+At each $q$ the symbol is the product over vertices on the opposite side of the cut. It is positive exactly for even crossing degree. The crossing degrees sum to twice the number of crossing edges, so the condition at $p$ follows too. Thus the additional primes select exactly $m\in\mathcal H$, and then $(m/p)=1$.
+
+\lead{At $p$.} We can now drop $m$ locally. The polynomial tests of Section 14 exclude $D$ on $L,L_s,L_m$, and $-1$ on $L$ by the class $-D$. They supply the extra class at $R_l$. The remaining $g$ are locally soluble also at $3,5,\infty$ by the same witnesses and transfer. The only place left to test is 2, by [7, Lemma 4.5].
+
+\topic{18 \quad CONSEQUENCES}{Many prime factors and explicit rank one}
+\lead{Finishing (7) at 2.} Each remaining $g$ is locally soluble by the witnesses of Section 14 since $D/129$ is a square here. The image is a subgroup, so test $m$ alone. The only possible nonsquare unit class is 5. Since $D\equiv1\bmod8$, take $D=1,d=5$. On $R$ and $R_m$ take $Z=1$, $X=1$ and $2$ respectively. The right sides are $-59/5$ and $16\cdot421/5$, both 2-adic squares. For $L,L_s,L_m$ neither primitive chart gives a square modulo 32. For $R_l$ use 512. These finite tests use $B/5$ modulo the indicated power of two. Thus only $R,R_m$ allow all of $\mathcal H$, proving (7).
+
+\lead{Realization.} When $\mathcal H=\{1\}$, Sections 13--15 apply verbatim with the local constants of Section 16. Every tree has this property, since the crossing edges of a nontrivial cut form a nonempty forest with a vertex of degree one.
+
+In fact prescribe any finite simple graph with one distinguished vertex and label each other vertex 1 or 5 modulo 8. Choose $p=43$ if the number of labels 5 is even and $p=7$ otherwise. Choose each successive $q$ congruent to $1$ or $61\bmod120$ according to its label. At each previous prime prescribe a nonzero nonsquare for an edge and a square otherwise. The Chinese remainder theorem and Dirichlet's theorem give infinitely many choices at the final step. With no other vertices use Theorem D. Varying the bad prime changes the isogeny class. This proves Theorem E. \hfill$\square$
+
+\lead{How to certify rank one.} Assume $\mathcal H=\{1\}$. Kummer gives $2^\infty$-Selmer corank $r+(1-r)=1$ on $M$. By Selmer parity [11] the root number is $-1$, and every $\ell^\infty$-Selmer corank is odd. Finiteness of any one primary part of $\Sha(M)$ would imply $r=1$. No such assumption is needed here.
+
+On $R\to R_l$ the nontrivial class $D$ comes from a rational point exactly when $r=1$. Indeed (6) gives $(m_h,k_h)=(1,2)$ in rank zero and $(2,1)$ in rank one. The rational cokernel has order $m_h$. Thus $r=1$ if and only if there is a rational solution with $(X,Z)\ne(0,0)$ to
+\[
+ D W^2=X^4-248X^2 Z^2+16Z^4
+     =(X^2+16XZ+4Z^2)(X^2-16XZ+4Z^2).                 \tag{8}
+\]
+Set $V=DW$. As $D$ is nonsquare, $XZ\ne0$. On $R_l$ take $x=DX^2/Z^2$ and $y=D^2WX/Z^3$. Conversely $(0,0)$ represents the square $16D^2$. A point of class $D$ has $x/D$ a nonzero square, so these formulas invert. Take $X=1,Z=t$. For $t=16$ we get $D=985089=3\cdot7\cdot61\cdot769$, $W=1$. The graph is a triangle with no nontrivial even cut.
+
+For $4\le t\le10000$ the factors are positive and coprime, being odd, prime to $t$ and differing by $32t$. Take the squarefree part $D$ of their product. Count distinct twists satisfying Section 16 with $\mathcal H=\{1\}$ in \texttt{quartics.csv}. The examples shown have $W=1$.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Primes in $N$ & Count & Example $t$ & Example $D$ \\ \midrule
+1 & 1   & 4    & 129\\
+2 & 119 & 5    & 3801\\
+3 & 149 & 16   & 985089\\
+4 & 36  & 106  & 2017176609\\
+5 & 3   & 2000 & 255999008000001\\ \bottomrule
+\end{tabular}
+\end{center}
+The 15 records in \texttt{points.json} also give points of class $D$ on $R_l$ and overlap at $129,1281,985089$. Of the $308+15-3=320$ rank-one classes, 13 have $N$ prime and 307 have $N$ composite. Infinitude for fixed $s$ allows ranks zero and one, with $s+1$ primes in $N$, $s+2$ in $D$ and $s+4$ bad primes.
+
+\topic{19 \quad A CONVERSE}{When neither pair matches}
+The two groups in (7) play different roles. The smaller one alone can bound the rank. The gap between them can rule out equality of BSD data for both pairs.
+
+\lead{Theorem F.} Under Section 16 assume $\mathcal H_0=\{1\}$. Then $r\le1$ and the $2^\infty$-Selmer corank is one. Both cross pairs of Theorem D agree in period, rational group and all Tamagawa numbers. The number with equal BSD data is
+\[
+ \boxed{\quad 1\ \text{if }|\mathcal H|=1,\qquad
+              0\ \text{if }|\mathcal H|=2.\quad}
+\]
+These are the only cases. For each $s\ge1$ each occurs in infinitely many isogeny classes. In the second case the two right leaves can already be distinguished from both left leaves by the orders of their subgroups $\Sha[2]$.
+
+\lead{Proof.} Write $b=|\mathcal H|$. Reduction modulo eight gives $b=1$ or $2$. Section 16 gives the local and torsion comparisons. For each oriented edge of (7) let $n_h=m_h k_h$. By (6) and the table of Section 13,
+\[
+ \begin{array}{c|cccccc}
+  Y&L&R&L_s&L_m&R_m&R_l\\ \hline
+  n_h&1&b&1&1&b&2
+ \end{array}
+ \qquad k_{\dual}=2^{1-r}m_h n_h.
+\]
+Indeed, for an inner edge divide the order in (7) by two. For an outer edge take that order itself. The last identity holds for both kinds of edge.
+
+Use just $M\to L$ in the inner argument of Section 15. Since $m_h=k_h=1$ and $k_{\dual}=2^{1-r}$, it gives $r\le1$ and $S_M\simeq S_L\simeq U=(\Q_2/\Z_2)^{1-r}$. Kummer gives the corank assertion, which is invariant under isogeny. Apply the outer argument there to $L\to L_s,L_m$. Both left leaves have group $U$.
+
+For $b=1$ apply Theorem E. For $b=2$ each $h:R\to Y$ with $Y=R_m,R_l$ has $n_h=2$. The dual kernel on $\Sha$ is killed by two since $h\dual=[2]$. Hence
+\[
+ \# S_Y[2]\ \ge\ k_{\dual}=2^{2-r}m_h\ >\ 2^{1-r}=\# U[2].
+\]
+This comparison uses no divisibility assumption on $S_R$. To realize $b=2$, take a tree containing $p$ on $s$ vertices and one isolated vertex labelled $5\bmod8$. Label every other $q$ by 1. The only nontrivial even cut isolates that vertex. Apply Section 18. A tree on all $s+1$ vertices gives $b=1$.\hfill$\square$
+
+\lead{Examples.} For $D=2289=3\cdot7\cdot109$ the graph has no edge and $109\equiv5\bmod8$. There is a point $(328125/4,76899375/8)$ on $M$. The good orders at $11,17$ are $8,20$, so the four points killed by two exhaust the torsion. Thus $r=1$ and neither pair matches. A connected example has cyclically ordered vertices $7,61,1801,4441$ and just the four cycle edges. Its sole nontrivial even cut has $m=61\cdot4441\equiv5\bmod8$.
+
+\topic{20 \quad A SECOND DESCENT}{A graph obstruction to a rational point}
+Equation (8) is locally soluble everywhere by (7). In Section 18 it supplies rank-one witnesses. We now split the quartic into two quadratic conditions as in second descent [17]. The argument applies to every graph of Section 16, including those with nontrivial $\mathcal H_0$.
+
+Write $F_\pm=X^2\pm16XZ+4Z^2$. For each positive $e\mid N/p$ consider the system
+\[
+ \mathcal C_e:\qquad F_+=eU^2,\qquad F_-=(D/e)V^2,\qquad (X,Z)\ne(0,0).
+ \tag{9}
+\]
+Multiplication gives (8) with $W=UV$. Let $A$ be the Laplacian of the prime graph over $\F_2$ with the row and column of $p$ deleted. Its diagonal still counts edges to $p$. Put $x(e)_i=[q_i\mid e]$ and $v_i=[q_i\equiv5\bmod8]$, using brackets for indicator functions.
+
+\lead{Theorem G.} Equation (8) has a rational point exactly when some $\mathcal C_e$ has one. The system $\mathcal C_e$ has points everywhere locally exactly when
+\[
+                          A x(e)=v.                         \tag{10}
+\]
+There are $|\mathcal H|$ such indices $e$ if $\mathcal H_0=\mathcal H$, and none otherwise. In particular if $\mathcal H_0\ne\mathcal H$, (8) is everywhere locally soluble and has no rational point. The class $D$ gives a nonzero element of $\Sha(R/\Q)[R\to R_l]$. The second case of Theorem F therefore gives infinitely many failures of the Hasse principle for every $s\ge1$. With $\mathcal H=\mathcal H_0$ the criterion concerns local solubility of (9) only.
+
+\lead{Proof of the rational assertion.} Take a solution of (8) with $X,Z$ coprime integers, scaling $W$ quadratically. Then $W$ is integral since $D$ is squarefree. Neither factor vanishes, since each has discriminant $240$ as a polynomial in $X/Z$. Both are positive by their product and sum. Their difference $32XZ$ and primitivity show that no odd prime divides both.
+
+If $X$ is odd, both factors are odd. If $4\mid X$, divide both by four, leaving odd integers. The remaining possibility $X=2x$ with $x,Z$ odd would give valuation three in both factors, since $x^2\pm8xZ+Z^2\equiv2\bmod8$. Divide both by eight in this case. In each case the resulting positive coprime odd integers have squarefree parts with product $D$.
+
+Modulo 3 the two original forms are $(X\mp Z)^2$. Exactly one factor is divisible by 3. In the last case the other, after division by eight, would be a nonsquare modulo 3. This is impossible since every prime in $N$ is $1\bmod3$. Thus we divided only by squares.
+
+Modulo 5 the forms are $(X\pm3Z)^2$. Neither vanishes modulo 5. Indeed $F_\pm=(X\pm8Z)^2-60Z^2$, so divisibility by 5 would give valuation one by primitivity, impossible in (8). Now 3 and $p$ are the only nonsquares modulo 5 among the primes of $D$. They must occur in the same squarefree part. Change $X$ to $-X$ if necessary to put them in $F_-$. This gives (9).
+
+\topic{21 \quad LOCAL LIFTS}{Counting the soluble systems}
+\lead{At a prime $q=q_i$.} The form with multiplier divisible by $q$ must vanish modulo $q$ for primitive $X,Z$. Both coordinates are units, so put $Z=1$. The roots of $F_-$ are $8\pm2\sqrt{15}=(\sqrt5\pm\sqrt3)^2$, nonzero squares modulo $q$. Those of $F_+$ are their negatives, also squares. At a root the opposite factor is $\pm32X$, of symbol $(2/q)$. Therefore the exact tests are
+\[
+  (e/q)=(2/q)\quad(q\nmid e),\qquad
+  ((D/e)/q)=(2/q)\quad(q\mid e).
+\]
+Here the parentheses denote Legendre symbols. For sufficiency lift a simple root of the vanishing factor and take a square root of the other unit quotient. As 3 is a square, the left symbols record the parity of the crossing degree of $q$ for the subset indexed by $e$. These are precisely the rows of (10).
+
+\lead{At $p$.} Now $F_-$ must vanish. Its roots exist since $(15/p)=1$. Both are nonsquares, since they equal $3(1\pm\sqrt{15}/3)^2$. Thus we need $(e/p)=-(2/p)$. The parity at $p$ is the sum of the other crossing parities. Hence (10) gives
+\[
+ (e/p)=\prod_i(2/q_i)=-(2/p),
+\]
+where the last equality follows from $N\equiv3\bmod8$. The same simple-root lift applies.
+
+\lead{The fixed places.} At 2 take $X=1$ and $Z=0$ or $1$ according as $e\equiv1$ or $5\bmod8$. Both quotients are then $1\bmod8$. At 3 and 5 use $(X,Z)=(-1,4)$, giving $(1,129)$, since $e$ and $D/129$ are local squares. Over $\R$ take $(1,0)$.
+
+\lead{Every other prime $\ell$.} Let $\chi$ be the quadratic character on $\F_\ell$ with $\chi(0)=0$. Evaluate at $(x,1)$ and $(1,0)$ to run through $\mathbf P^1(\F_\ell)$. Each sum of $\chi(F_\pm)$ is zero. Completing the square gives $t^2-60$ in the affine chart. Counting $(t-y)(t+y)=60$ gives character sum $-1$ there, and infinity contributes $1$. Thus the number of pairs of square roots for (9) over these normalized residues is
+\[
+ \sum (1+\chi(F_+/e))(1+\chi(eF_-/D))
+   =\sum(1+\chi(F_+F_-/D)).
+\]
+By (7) choose a point of (8) over $\Q_\ell$ with primitive integral $X,Z$. As $D$ is a unit, $W$ is integral, so reduction gives a positive term on the right. A simultaneous residue solution therefore exists. If both quotients are units, both lift to square units. Otherwise exactly one vanishes. The forms have simple disjoint roots, so lift that form to an exact zero. The other quotient stays a square unit. This proves (10).
+
+\lead{The obstruction.} The kernel of $A$ is $\mathcal H$ in indicator coordinates. Vanishing of $v\cdot x(m)$ cuts out $\mathcal H_0$. By symmetry, $\operatorname{im} A=(\ker A)^\perp$, proving the count. If (10) is impossible, the rational assertion excludes (8). By (7) and the Kummer correspondence in Section 18, $D$ then survives in the indicated kernel on $\Sha$.\hfill$\square$
+
+For $D=2289$ the system reads $0=1$ over $\F_2$. Before imposing $\mathcal H=\{1\}$, the bounded search in Section 18 gives 491 admissible twists. They have $1,2,4$ locally soluble indices with frequencies $308,166,17$. Each twist has a point on (8), giving a nontrivial rational class for $R\to R_l$. The rational cokernel has order $m_h$ dividing $2^r$, so $r>0$. In the last two groups this calculation leaves the exact rank and the BSD comparison open.
+
+\topic{22 \quad HIGHER RANK}{A criterion at the rank bound}
+How much information does the graph leave undetermined? At rank three even a fixed graph with fixed labels modulo eight permits all four possible answers for the two cross pairs.
+
+\lead{Theorem H.} In Section 16 put $a=|\mathcal H_0|=2^d$ and $b=|\mathcal H|$. Then $r\le 2d+1$. Suppose equality holds. For $h:R\to Y$, $Y=R_m$ or $R_l$, let $c_Y$ be the order of the image of the Kummer map on $R(\Q)$ for $\dual$. This map takes the squareclass of $x-4D$ or $x-64D$, respectively, with the conventions below. For the corresponding left leaf $Z=L_s$ or $L_m$,
+\[
+  S_Z=0,\qquad
+  \frac{\Reg(Y)}{\Reg(Z)}=\left(\frac{c_Y}{8b}\right)^2,\qquad
+  \# S_Y=\left(\frac{8b}{c_Y}\right)^2.                    \tag{11}
+\]
+Thus the pair has equal BSD data exactly when $c_Y=8b$. All four patterns occur with $r=3$, $(a,b)=(2,4)$, three isolated vertices and labels $3,5,5\bmod8$ in order $p,q_1,q_2$.
+
+\lead{Proof.} On every edge in (7), $n_h=m_h k_h$ has the entries $a,b,a,a,b,2a$ in order. By (6), as in Section 19,
+\[
+ k_h k_{\dual}=2^{1-r} n_h^2.
+\]
+Taking $n_h=a$ gives $1\le 2^{1-r}a^2$, or $r\le 2d+1$. At equality $2^r=2a^2$, so every edge with $n_h=a$ has both kernels trivial. Its source and target have trivial 2-primary groups, since composing the two injections gives multiplication by 2. In particular this holds at $M,L,L_s,L_m$. Both left leaves have regulator $4\Reg(M)$.
+
+On $M\to R$ the index is $b$ since $S_M=0$. Thus $S_R$ is the whole dual kernel and has order $b^2/a^2$. Now take $h:R\to Y$. Its dual cokernel on rational points has size $c_Y=4m_{\dual}$ by Section 15, since $t_R/t_Y=2$. Thus $m_h=8a^2/c_Y$. The two paths from $M$ to $Z,Y$ have degree four and free indices $a^2,bm_h$, giving the regulator ratio.
+
+The map $\dual:S_Y\to S_R$ has finite image and finite kernel, so $S_Y$ is finite. The Cassels--Tate pairings on $S_R$ and $S_Y$ are perfect [10, \S1]. By adjointness [8, Theorem 3.1(i)] an element $y\in S_Y$ annihilates $hS_R$ exactly when $\dual y$ annihilates $S_R$, hence exactly when $\dual y=0$. Thus $[S_Y:hS_R]=k_{\dual}$ and
+\[
+ \# S_Y=\frac{\#S_R}{k_h}\,k_{\dual}
+        =\frac{b^2 m_h^2}{a^4}.
+\]
+This proves (11). The remaining data agree by Sections 13 and 16 and odd-primary duality. The examples on the next page complete the proof.
+
+\lead{Conventions.} On $R$ the roots are $0,4D,64D$. For the quotient at a root $u$, the Kummer map for its dual uses $x-u$ by translation and Section 14. The scaling by 2 in the double quotient changes $x-u$ by a square. Use 1 at infinity and the product of the other two root differences at $(u,0)$.
+
+\lead{Relation to the earlier criteria.} If $b=a$, then $S_R=0$ and $m_h=n_h$ for both right arrows. Hence $c_{R_m}=8a$ and $c_{R_l}=4a$. If $b=2a$, the two reverse Selmer orders on the right are both $16a$. Here equality for each pair means that its rational image exhausts the corresponding reverse Selmer group.
+
+\topic{23 \quad FOUR CERTIFICATES}{All four patterns at rank three}
+The first pair is $(L_s,R_m)$ and the second is $(L_m,R_l)$. In each row $D=3pq_1q_2$ satisfies Section 16. All three Legendre symbols between vertices are positive, and $q_1,q_2$ are both $5\bmod8$. Hence $\mathcal H_0=\{1,q_1q_2\}$ and $\mathcal H=\{1,q_1,q_2,q_1q_2\}$. The six forward orders are $4,8,2,2,4,4$ in every row.
+\begin{center}\small
+\begin{tabular}{crrrrcc l}
+\toprule
+ & $D$ & $p$ & $q_1$ & $q_2$ & $c_{R_m}$ & $c_{R_l}$ & Equal BSD data \\ \midrule
+I   &67682001 &163&61&2269&16&16&neither\\
+II  &79955121 &643&181&229&32&16&first only\\
+III &52152249 &43&109&3709&16&32&second only\\
+IV  &185972961 &643&229&421&32&32&both\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Rational points.} Start with $P_1=(0,0)$ and $P_2=(4D,0)$ on $R$. For $P_3,P_4,P_5$ use the integers $u,v$ below. Set $s=u-4Dv^2$, $t=u-64Dv^2$. Check that $ust$ is a positive square. The point is $(u/v^2,\sqrt{ust}/v^3)$. The last two columns give the squareclasses of $s,t$, the two Kummer images. For $P_1,P_2$ the corresponding rows are $(-D,-D)$ and $(-15,-15D)$, with entries taken modulo squares.
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\toprule
+ & $i$ & $u$ & $v$ & $[s]$ & $[t]$ \\ \midrule
+I &3&21450153216&1&183&163\\
+  &4&5475025472400756&797&149145&2445\\
+  &5&7985644288086424384&198201&-305&-5\\ \midrule
+II&3&6194528256&5&-1&-1929\\
+  &4&1931865309&13&-543&-3\\
+  &5&156612135010330971657352111104&33186252535&-1929&-1929\\ \midrule
+III&3&6277730304&13&-70305&-545\\
+  &4&1544171670784&21&4687&43\\
+  &5&167958937508151398400&1445941&-129&-129\\ \midrule
+IV&3&403975946807841&22&2105&4060545\\
+  &4&17929574018657789184&26411&15&6315\\
+  &5&644797682660917808758549&130450139&-3215&-1353515\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Independence.} Multiply entries in each column over the 31 nonempty subsets of the five indices. Write $235$ for $\{2,3,5\}$ and a dash for no dependency. The complete lists of subsets giving squares are
+\[
+\begin{array}{c|cccc}
+ &\mathrm{I}&\mathrm{II}&\mathrm{III}&\mathrm{IV}\\ \hline
+ x-4D  &235&-&234&-\\
+ x-64D &1234&35&-&-
+\end{array}
+\]
+For example in row I, $(-15)\cdot183\cdot(-305)=915^2$. No nonempty subset works in both columns. Both maps are homomorphisms killing doubles. Thus $R(\Q)/2R(\Q)$ has order at least 32, and at most 32 by the rank bound and full rational 2-torsion. This proves rank three and shows the five points generate modulo two. Hence each projection has order 16 for one dependency and 32 for none. By (11) the threshold is 32. Each failed pair has regulator ratio $1/4$ and $\#S_Y=4$.\hfill$\square$
+
+All four rows have $\mathcal H_0\ne\mathcal H$. Thus even in row IV, where both pairs match, the quartic (8) fails the Hasse principle. The criterion in Section 18 for rank one uses the hypothesis $\mathcal H=\{1\}$.
+
+\topic{24 \quad FULL CLASSES}{Which of the eight curves share a tuple?}
+Within the family of Section 16, all possible equalities in the entire isogeny class reduce to just three tests. Write $a=|\mathcal H_0|$, $b=|\mathcal H|$ as in Section 22.
+
+\lead{Corollary.} If $a=1$, the full partition by equal BSD data is
+\[
+\begin{array}{c|l|l}
+ b & \text{Two-element fibres} & \text{Single vertices}\\ \hline
+ 1 & \{L,R\},\ \{L_s,R_m\} & M,H,L_m,R_l\\
+ 2 & \text{none} & \text{all eight}.
+\end{array}
+\]
+For every fixed $s\ge1$ both partitions occur infinitely often. More generally, at the rank bound $r=1+2\log_2 a$, the middle pair $L,R$ matches exactly when $b=a$, and (11) decides the two outer pairs. These are all the possible nontrivial fibres.
+
+\lead{Proof.} Restore $H$ from Section 4. Translation at $16D$ gives coefficients $7D,-144D^2$ on $M$ and hence $-14D,625D^2$ on $H$. At 5 the invariant $c_4$ is a unit and $v_5(\Delta)=8$. The tangent slopes satisfy $m^2\equiv-14D\bmod5$, a nonzero square since $D/129$ is a local square. Thus $H$ has split reduction of type $I_8$ and $c_5=8$. The counts $3,8,8,8,4$ at $D=129$ also give $32/4=8$ by Section 10. With (3) and Sections 13 and 16 we get
+\[
+\begin{array}{c|ccccc}
+ &M&H&L,R&L_s,R_m&L_m,R_l\\ \hline
+ \om/\om_M &1&1/2&1&1&1/2\\
+ c_5 &4&8&2&1&1
+\end{array}
+\]
+These columns separate the possible fibres and Section 11 exhausts the class. On $L,R$ the remaining local data and rational torsion agree. For $a=b=1$ both inner indices are one and $S_L\simeq S_R$ by Section 15. For $a=1,b=2$ the dual kernel for $M\to R$ alone has order at least $2^{2-r}>\#S_L[2]$. Now apply Theorem F. At the rank bound the inner indices are $a,b$, so $\Reg(R)/\Reg(L)=(a/b)^2$. Also $\#S_R=(b/a)^2$ and $S_L=0$, as required.\hfill$\square$
+
+\lead{An order-four element.} At the rank bound with $b=2a$, one has $S_R\simeq(\Z/2)^2$. For $h:R\to Y$ put $k=k_h$. Then $n_h=2a$ and (6), (11) give
+\[
+               c_Y=4ak,\qquad k_{\dual}=4/k,\qquad \#S_Y=(4/k)^2 .
+\]
+If $k=4$ then $S_Y=0$. If $k=2$, alternating perfection gives $S_Y\simeq(\Z/2)^2$. For $k=1$, injectivity of $h$ gives $S_Y[2]=S_Y[\dual]$ since $h\dual=[2]$. Also $4S_Y=0$ since $2S_R=0$. Hence $S_Y$ has order 16, 2-torsion of order four and exponent at most four, giving $S_Y\simeq(\Z/4)^2$. Theorem G excludes $k=1$ for $Y=R_l$.
+
+Both graphs below consist of isolated vertices $7,q$. The point $P$ on $R$ has $x$-class $q$, outside the torsion image $\langle D\rangle$. This proves rank one by Theorem F and primitivity modulo two. Combine the fourth column with the torsion classes $-D,-15$ to obtain $c_{R_m}$.
+\begin{center}\small
+\begin{tabular}{rrcrcc}
+\toprule
+$D$ & $q$ & $P$ & $[x(P)-4D]$ & $c_{R_m}$ & $S_{R_m}$\\ \midrule
+2289 & 109 & $(3924,1710864)$ & $-327$ & 8 & $(\Z/2)^2$\\
+14889 & 709 & $(8578900/9,442359280/27)$ & $1$ & 4 & $(\Z/4)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{25 \quad RATIONAL LIFTS}{How many of the split systems have points?}
+Cremona [17, \S\S3.1, 3.2.3] describes the coset of everywhere locally soluble descendants. We count the rationally soluble systems in (9) using the free index of $u:M\to R$.
+
+\lead{Corollary.} Write $h:R\to R_l$. Let $n_{\Q}$ count the indices $e$ for which $\mathcal C_e$ has a rational point and $n_{\rm loc}$ those for which it has points everywhere locally. If (8) has a rational point, then
+\[
+         n_{\Q}=m_u,\qquad n_{\rm loc}/n_{\Q}=k_u,\qquad m_u\le 2^{r-1}.
+\]
+At the rank bound of Theorem H, (8) has a rational point exactly when $\mathcal H=\mathcal H_0$. In that case all $b$ locally soluble systems have rational points.
+
+\lead{Proof.} Put $K=\Q(\sqrt D)$. Restriction on rational squareclasses has kernel $\langle D\rangle$, by squaring $v+w\sqrt D$. Distinct indices $e\mid N/p$ remain distinct over $K$ since $3\mid D$ and $3\nmid e$. The Kummer map $\alpha$ for $u$ on $R(\Q)$ is given by $x$ and has image of order $2m_u$ by Section 15. Its torsion image is $\langle D\rangle$ by the roots $0,4D,64D$ and the square exceptional value at zero. Thus $\alpha_K(R(\Q))$ has order $m_u$ for the base change $\alpha_K$.
+
+Assume (8) has a rational point. By Section 18 this gives $Q\in R_l(\Q)$ of Kummer class $D$ for $h$, with $x(Q)=Dt^2$, $t\in\Q^\times$. Lift $Q$ to $P\in R(K)$ since $D$ becomes a square. As $Q$ is neither infinity nor $(0,0)$, $z=x(P)$ avoids $0,4D,64D$. The quotient at $64D$ gives
+\[
+          Dt^2=\frac{z(z-4D)}{z-64D},
+ \qquad   DzF_+(t,1)=(z+8Dt)^2.
+\]
+The index $e$ from Section 20 has class $[F_+(t,1)]=[z]=\alpha_K(P)$. Both signs of $t$ give this class since $F_+F_-=DW^2$ is square over $K$. The other lift adds $(64D,0)$, of trivial class over $K$.
+
+All rational points of class $D$ are $Q+h(T)$ with $T\in R(\Q)$. Each yields an admissible index by Section 20, and conversely every rational system (9) gives such a point. The lifts $P+T$ therefore give exactly the coset $\alpha_K(P)\alpha_K(R(\Q))$, of size $m_u$. Existence forces $a=b$ by Theorem G, so $n_{\rm loc}=b=m_u k_u$ by (6)--(7).
+
+The dual quotient gives $x(\dual Q)=(x(Q)+4D)^2/(4x(Q))$, of class $D$. If $\dual Q=2T$ modulo torsion, then $2Q=2hT$ modulo torsion. Thus $Q-hT$ is torsion, impossible since torsion on $R_l$ has trivial Kummer image. Hence $\alpha$ modulo its torsion image kills a nonzero vector in the free group modulo two. This gives $m_u\le 2^{r-1}$.
+
+Finally, at the rank bound, $b=a$ gives $S_R=0$ by Section 22. Thus $D$ in (7) is rationally represented, and $m_u=b$. For $b\ne a$ apply Theorem G.\hfill$\square$
+
+\lead{An example.} At $D=200001=3\cdot163\cdot409$ there is no edge and $409\equiv1\bmod8$. Both indices are locally soluble. Direct substitution in (9) gives both rational points.
+\[
+\begin{array}{r|rrrr}
+ e&X&Z&U&V\\ \hline
+ 1&-728&23&514&2\\
+ 409&-36061&170416&6841&21007
+\end{array}
+\]
+These two indices alone force $r\ge2$. The sixth record in \texttt{rank3.csv} certifies $r=3$.
+
+\topic{APPENDIX \quad CERTIFICATES}{An explicit class group bound}
+Here $K=\Q(\sqrt{97566})$ and $N=a^2-97566b^2$. The Minkowski bound is between 312 and 313. For odd primes at most 312 test whether $97566$ is a nonzero square modulo the prime. This gives 5 and precisely the 37 entries of the two $p$ columns below. Read the left half from top to bottom, then the right half.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrr@{\qquad\qquad}rrrr}
+\toprule
+$p$ & $a$ & $b$ & $N$ & $p$ & $a$ & $b$ & $N$\\
+\cmidrule(r){1-4}\cmidrule(l){5-8}
+$37$&$21$&$1$&$-97125$&$211$&$154$&$1$&$-73850$\\
+$281$&$202$&$1$&$-56762$&$149$&$57$&$1$&$-94317$\\
+$19$&$229$&$1$&$-45125$&$13$&$92$&$1$&$-89102$\\
+$193$&$271$&$1$&$-24125$&$191$&$27$&$1$&$-96837$\\
+$79$&$315$&$1$&$1659$&$229$&$142$&$1$&$-77402$\\
+$311$&$345$&$1$&$21459$&$131$&$87$&$1$&$-89997$\\
+$67$&$621$&$2$&$-4623$&$127$&$168$&$1$&$-69342$\\
+$151$&$1456$&$5$&$-319214$&$73$&$175$&$1$&$-66941$\\
+$283$&$2185$&$7$&$-6509$&$199$&$102$&$1$&$-87162$\\
+$239$&$3749$&$12$&$5497$&$277$&$184$&$1$&$-63710$\\
+$139$&$31$&$1$&$-96605$&$107$&$93$&$1$&$-88917$\\
+$83$&$46$&$1$&$-95450$&$223$&$195$&$1$&$-59541$\\
+$137$&$61$&$1$&$-93845$&$31$&$28$&$1$&$-96782$\\
+$269$&$69$&$1$&$-92805$&$71$&$198$&$1$&$-58362$\\
+$173$&$101$&$1$&$-87365$&$97$&$203$&$1$&$-56357$\\
+$89$&$72$&$1$&$-92382$&$263$&$231$&$2$&$-336903$\\
+$103$&$108$&$1$&$-85902$&$197$&$250$&$1$&$-35066$\\
+$61$&$98$&$1$&$-87962$&$53$&$289$&$1$&$-14045$\\
+$167$&$120$&$1$&$-83166$& & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance, $21^2-97566=-3\cdot5^3\cdot7\cdot37$. The primes 3 and 7 ramify, and the exponent of 5 is a multiple of three. This kills the class above 37 modulo three. Repeating the argument in order leaves at most the class of a prime above 5. There is no need to find a fundamental unit or prove a lower bound on the class number.
+
+\lead{Reproduction.} With Python 3.10 or later, run \texttt{python -I -B verify.py}. The checker uses only integer and rational arithmetic. It tests the displayed models, maps, local orders, points, quartic exclusions, group law calculations and norm relations. For a degree-three map, clearing denominators gives a polynomial identity of degree at most nine, so ten distinct inputs away from the pole suffice. The checker also rejects a changed map, a repeated point and a missing relation.
+
+For the full suite run \texttt{python -I -B check\_all.py}. The files \texttt{degree16.py}, \texttt{residues.py}, \texttt{lifts.py}, \texttt{rank3.py} and \texttt{profiles.py} cover Sections 12--15, 16--18, 19--21, 22--23 and 24--25 respectively. The proofs use no numerical period comparisons or conjectural values of $\Sha$.
+
+\topic{REFERENCES}{Sources and dependencies}
+Click a title for the source. The numbering refers to the linked editions.
+\setlength{\parskip}{0.6pt}
+\small
+
+\lead{[1]} Asuka Shiga.
+\link{https://arxiv.org/abs/2507.18574v4}{\emph{Infinitely many pairs of non-isomorphic elliptic curves sharing the same BSD invariants}}. arXiv:2507.18574v4. See Section 1.1 for the BSD data and conventions.
+
+\lead{[2]} Asuka Shiga.
+\link{https://arxiv.org/abs/2610.06015v2}{\emph{When the BSD Real Period Remembers Elliptic Curves over $\Q$}}. arXiv:2610.06015v2. Theorem 1.1, Theorem 3.6, Lemma 3.8, Theorem 3.11 and Example 3.12. We use the implication from equal periods to rational isogeny and the local restrictions on 2-isogenies. The maximum of six and an example attaining it are due to Shiga.
+
+\lead{[3]} Gerd Faltings.
+\link{https://doi.org/10.1007/BF01388432}{\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}}. Invent. Math. \textbf{73} (1983), 349--366, with
+\link{https://doi.org/10.1007/BF01388572}{correction}. We use the isogeny theorem over number fields.
+
+\lead{[4]} Garen Chiloyan and \'Alvaro Lozano-Robledo.
+\link{https://arxiv.org/pdf/2001.05616}{\emph{A classification of isogeny-torsion graphs of $\Q$-isogeny classes of elliptic curves}}. Trans. London Math. Soc. \textbf{8} (2021), 1--34. See Tables 1--5 and Sections 4--6 for the shape of each graph and the bound of Kenku.
+
+\lead{[5]} Joseph H. Silverman.
+\link{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}, second edition, Graduate Texts in Mathematics 106, Springer, 2009. Chapters VII and VIII for minimal models, reduction, torsion and canonical heights.
+
+\lead{[6]} Tim Dokchitser and Vladimir Dokchitser.
+\link{https://arxiv.org/pdf/1208.5519}{\emph{Local invariants of isogenous elliptic curves}}. Trans. Amer. Math. Soc. \textbf{367} (2015), 4339--4358. Sections 3, 6 and 7 for reduction, Tamagawa numbers and periods.
+
+\lead{[7]} Edward F. Schaefer and Michael Stoll.
+\link{https://www.mathe2.uni-bayreuth.de/stoll/papers/p-descent-long.pdf}{\emph{How to do a $p$-descent on an elliptic curve}}. Trans. Amer. Math. Soc. \textbf{356} (2004), 1209--1231. Numbering from the long version. See Lemmas 4.4--4.5, Proposition 4.6 and Section 9 for the local and global Selmer comparisons.
+
+\lead{[8]} Tom Fisher.
+\link{https://www.dpmms.cam.ac.uk/~taf1000/papers/higherdesc.pdf}{\emph{Higher descents on an elliptic curve with a rational 2-torsion point}}. Math. Comp. \textbf{86} (2017), 2493--2518. Equations (7)--(8) for the quartic and Theorem 3.1 for adjointness and exactness on $\Sha$ via the Cassels--Tate pairing.
+
+\lead{[9]} Zev Klagsbrun and Robert J. Lemke Oliver.
+\link{https://arxiv.org/pdf/1406.6745}{\emph{The distribution of the Tamagawa ratio in the family of elliptic curves with a two-torsion point}}. arXiv:1406.6745 (2014). Theorem 2.1 for the isogeny Selmer sequence at 2.
+
+\lead{[10]} Bjorn Poonen and Michael Stoll.
+\link{https://arxiv.org/pdf/math/9911267}{\emph{The Cassels--Tate pairing on polarized abelian varieties}}. Ann. of Math. \textbf{150} (1999), 1109--1149. Section 1 recalls Cassels' alternating pairing for elliptic curves and its divisible radical.
+
+\lead{[11]} Tim Dokchitser and Vladimir Dokchitser.
+\link{https://annals.math.princeton.edu/2010/172-1/p11}{\emph{On the Birch--Swinnerton-Dyer quotients modulo squares}}. Ann. of Math. \textbf{172} (2010), 567--596. Theorem 1.4 gives Selmer parity over $\Q$ at every prime.
+
+\lead{[12]} Morgan V. Brown, Neil J. Calkin, Kevin James, Adam J. King, Shannon Lockard and Robert C. Rhoades.
+\link{https://www.math.clemson.edu/~kevja/PAPERS/SelmerGroupsEvenGraphs2004REU.pdf}{\emph{Trivial Selmer groups and even partitions of a graph}}. Integers \textbf{6} (2006), A33. Background on the even partition method for congruent number curves.
+
+\lead{[13]} Keqin Feng and Maosheng Xiong.
+\link{https://doi.org/10.1016/j.jnt.2003.12.015}{\emph{On elliptic curves $y^2=x^3-n^2x$ with rank zero}}. J. Number Theory \textbf{109} (2004), 1--26.
+
+\lead{[14]} Bryan Faulkner and Kevin James.
+\link{https://link.springer.com/article/10.1007/s11139-006-9008-2}{\emph{A graphical approach to computing Selmer groups of congruent number curves}}. Ramanujan J. \textbf{14} (2007), 107--129.
+
+\lead{[15]} Maosheng Xiong and Alexandru Zaharescu.
+\link{https://ems.press/journals/cmh/articles/1907}{\emph{Selmer groups and Tate--Shafarevich groups for the congruent number problem}}. Comment. Math. Helv. \textbf{84} (2009), 21--56. At $n=N$, \link{https://ems.press/content/serial-article-files/43182\#page=10}{Theorem 3} gives $\dim\mathcal H$ for their first forward Selmer rank. Delete the zero row at $p$ and its column to get our reduced Laplacian. The row sums vanish, so the rank is unchanged.
+
+\lead{[16]} M. Xiong and A. Zaharescu.
+\link{https://doi.org/10.1016/j.aim.2008.05.005}{\emph{Distribution of Selmer groups of quadratic twists of a family of elliptic curves}}. Adv. Math. \textbf{219} (2008), 523--553.
+
+\lead{[17]} J. E. Cremona.
+\link{https://johncremona.github.io/papers/d2.pdf\#page=4}{\emph{Higher Descents on Elliptic Curves}} (1997), \S\S3.1, 3.2.3, on locally soluble descendants.
+
+\end{document}

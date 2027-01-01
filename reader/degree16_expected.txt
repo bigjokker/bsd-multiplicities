@@ -1,0 +1,21 @@
+D 410 torsion exception [[4, 2, 4, 4], [2, 2, 4, 4], [2, 2, 4, 4], [4, 2, 4, 4]]
+D 129 local {'M': [4, 4, 4, 4], 'L': [4, 4, 2, 4], 'R': [4, 4, 2, 4], 'Ls': [4, 2, 1, 2], 'Lm': [2, 4, 1, 4], 'Rm': [4, 2, 1, 2], 'Rl': [2, 4, 1, 4]}
+D 129 quartic survivors [[-129, -1, 1, 129], [1, 129], [1, 129], [1, 129], [1], [1, 129]]
+D 129 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 1281 local {'M': [4, 4, 4, 4, 4], 'L': [4, 4, 2, 4, 4], 'R': [4, 4, 2, 4, 4], 'Ls': [4, 2, 1, 2, 4], 'Lm': [2, 4, 1, 4, 4], 'Rm': [4, 2, 1, 2, 4], 'Rl': [2, 4, 1, 4, 4]}
+D 1281 quartic survivors [[-1281, -1, 1], [1, 1281], [1], [1], [1], [1, 1281]]
+D 201 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 489 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 849 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 921 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 1281 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 1569 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 1641 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 1929 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 2361 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 2649 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 2721 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 3369 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 4881 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+D 985089 rank-one indices from M [1, 1, 1, 2] cross [4, 8]
+PASS: exact local and point calculations, including three rejection tests.
