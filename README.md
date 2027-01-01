@@ -1,5 +1,7 @@
 # Which multiplicities occur for BSD data over the rationals?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25856128.svg)](https://doi.org/10.5281/zenodo.25856128)
+
 **Research draft · Version 1.0.0 · No independent human referee report**
 
 [Paper (PDF, 28 pages)](reader/multiplicities.pdf) · [Guide for referees](reader/REFEREE_GUIDE.md) · [Reader guide](reader/README.md) · [LaTeX source](reader/multiplicities.tex) · [Release v1.0.0 and its assets](https://github.com/bigjokker/bsd-multiplicities/releases/tag/v1.0.0)
